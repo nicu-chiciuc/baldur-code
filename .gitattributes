@@ -1,0 +1,2 @@
+# Keep context lines in the upstream patch intact.
+*.patch text eol=lf -whitespace

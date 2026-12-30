@@ -1,0 +1,345 @@
+[data-thread-details-card] {
+  color:var(--gate-ivory);
+  border:0 solid;
+  border-radius:0;
+  border-image:var(--gate-border);
+  background:var(--gate-masonry);
+  box-shadow:var(--gate-edge),0 2px 6px #0008;
+  text-shadow:var(--gate-label-shadow);
+}
+[data-thread-details-card]::before {background:none;backdrop-filter:none;box-shadow:none}
+[data-gate-group=workspace] > section {padding:6px 6px 4px}
+[data-gate-group=workspace] > section > div:first-child {
+  padding:0 1rem .2rem;
+  margin:0;
+  height:2.85rem;
+  justify-content:center;
+  border:0 solid;
+  border-image:var(--gate-plaque) 23 25 30 19 fill / 11px 18px 15px 13px / 0 stretch;
+}
+[data-gate-group=workspace] h3 {
+  font:600 1rem/1 var(--gate-label-face);
+  color:var(--gate-gold);
+}
+[data-gate-plaque=workspace] h3 {
+  width:124px;
+  height:18px;
+  color:transparent;
+  text-shadow:none;
+  background:var(--gate-type-workspace) center / contain no-repeat;
+}
+[data-gate-group=workspace] > section > div:last-child {
+  --foreground:#2c1a10;
+  --muted-foreground:#493325;
+  --secondary-label:#483020;
+  --accent:#b89254;
+  --accent-foreground:#1c1208;
+  --contrast-foreground:#28180e;
+  --contrast-secondary-label:#402716;
+  --contrast-muted-foreground:#422b19;
+  border:0 solid;
+  border-image:var(--gate-page);
+  /* A single sheet across a workspace card keeps the weave continuous. */
+  border-image-repeat:stretch round;
+  color:#2e1d11;
+  text-shadow:0 1px #f6d9a656;
+  padding:1rem .6rem 1.25rem;
+}
+[data-gate-group=workspace] [data-thread-details-block] :is(button,a) {
+  color:#322014;
+  border-radius:1px;
+  text-shadow:inherit;
+}
+[data-gate-group=workspace] [data-thread-details-block] :is(button,a):is(:hover,:focus-visible) {background-color:#6b471b30}
+[data-gate-group=workspace] :focus-visible {outline-color:#35230f}
+[data-gate-group=versionControl] {
+  margin:0 .45rem .5rem;
+  background:var(--gate-floor);
+  border:0 solid;
+  border-image:var(--gate-hollow);
+  box-shadow:var(--gate-deep);
+}
+[data-gate-group=versionControl] button {color:#e5d3a8}
+[data-gate-group=versionControl] button:hover {color:#ffdea0}
+@media(forced-colors:active) {
+  [data-gate-plaque=workspace] h3 {color:CanvasText}
+}
+
+/* The diff renderer owns its canvas, rows, syntax and scroll offsets. */
+html:not([data-diff-color-scheme=blue-orange]) {
+  --diff-addition:#95c972;
+  --diff-deletion:#ea8d6b;
+  --diff-addition-foreground:#aedb8a;
+  --diff-deletion-foreground:#f4a086;
+  --diffs-addition-color-override:var(--diff-addition);
+  --diffs-deletion-color-override:var(--diff-deletion);
+}
+[data-right-panel-tabbar] {
+  background:var(--gate-masonry);
+  border:0 solid;
+  border-image:var(--gate-border);
+  color:var(--gate-ivory);
+  box-shadow:var(--gate-edge);
+  text-shadow:var(--gate-label-shadow);
+}
+[data-right-panel-tabbar] [data-active-tab] {
+  border-radius:0;
+  height:var(--gate-row-height);
+  gap:4px;
+  border:0 solid;
+  border-image:var(--gate-keycap);
+  color:#ede4c8;
+  background:var(--gate-basalt);
+  font:500 var(--gate-label-size)/1 var(--gate-book-face);
+}
+/* The scroll arrows share the title bar with the layout controls. Reduce
+   the edge fade and empty space first, keeping the art and type full size. */
+[data-right-panel-tab-list] {container:gate-tabs / inline-size}
+@media (max-width:960px) {
+  [data-slot=sheet-popup] [data-right-panel-tabbar] {padding-inline:5px 7px}
+}
+@container gate-tabs (width < 184px) {
+  [data-slot=scroll-area-viewport] {--fade-size:6px}
+  [data-active-tab] {max-width:min(9rem,calc(100cqi - 12px))}
+}
+@container gate-tabs (width < 126px) {
+  [data-slot=scroll-area-viewport] {--fade-size:3px}
+  [data-right-panel-tabbar] [data-active-tab] {padding-inline:5px;gap:3px;max-width:calc(100cqi - 6px)}
+}
+[data-right-panel-tabbar] [data-active-tab=true] {
+  border-image:var(--gate-keycap-down);
+  color:#ffda89;
+}
+[data-right-panel-tabbar] [data-active-tab]:hover {color:#ffe5a6;box-shadow:inset 0 0 0 1px #b59253}
+[data-gate-diff] {background-color:var(--gate-night);box-shadow:var(--gate-deep)}
+[data-gate-diff] > :first-child {
+  background:var(--gate-floor);
+  border-block-end:1px solid #826c45;
+  box-shadow:0 1px 2px #030604,inset 0 1px #838572;
+  margin-bottom:4px;
+  min-height:2.3rem;
+  color:var(--gate-ivory);
+}
+[data-gate-diff] > :first-child :is(button,[role=group],[role=combobox]) {
+  border-radius:0;
+  text-shadow:var(--gate-label-shadow);
+}
+[data-gate-diff] > :first-child :is(button,[role=combobox]) {
+  color:#f0d8a7;
+  border:0 solid;
+  border-image:var(--gate-button) 7 fill / 4px / 0 round;
+  box-shadow:none;
+}
+[data-gate-diff] > :first-child button:disabled {filter:saturate(.45) brightness(.8)}
+[data-gate-diff] > :first-child button:enabled:hover {
+  color:#ffe5a6;
+  box-shadow:inset 0 0 0 1px #b59253;
+}
+[data-gate-diff] > :first-child :is([aria-pressed=true],[data-pressed],[aria-expanded=true],button:active) {
+  color:#ffe3a5;
+  border-image:var(--gate-button-press) 7 fill / 4px / 0 round;
+  box-shadow:inset 0 0 0 1px #ab8241;
+}
+[data-gate-diff] [data-diff-file-key] {color:#e5c280;background:var(--gate-icon-socket) center/contain no-repeat;border-radius:0}
+[data-gate-diff] [data-diff-file-key] svg {color:inherit}
+[data-gate-diff] [data-diff-file-key]:hover {filter:brightness(1.35)}
+[data-gate-diff] [data-diff-file-key]:active {background-image:var(--gate-icon-socket-press)}
+[data-panel-layout-controls] button:not([data-gate-icon]) {
+  color:#edce8d;
+  background:var(--gate-icon-socket) center/contain no-repeat;
+  border-radius:0;
+}
+[data-panel-layout-controls] button:not([data-gate-icon]):hover {filter:brightness(1.27)}
+[data-panel-layout-controls] button:not([data-gate-icon]):active {background-image:var(--gate-icon-socket-press)}
+
+/* Align the larger art with each text column. Leave the editor and Git
+   split actions their own full-width hit targets. */
+[data-gate-group] [data-thread-details-block] :is(button,a) {
+  min-height:var(--gate-row-height);
+  font-size:var(--gate-label-size);
+}
+[data-gate-group] [data-thread-details-block] :is(.h-8,.sm\:h-8) {height:var(--gate-row-height)}
+[data-gate-group] [data-thread-details-block] :is([data-slot=select-label],:has(> [data-gate-mark]),:has(> [data-gate-machine])) {
+  padding-inline:8px;
+  column-gap:7px;
+}
+[data-gate-group] [data-thread-details-block] :is([data-gate-machine],[data-gate-mark]) {--gate-mark-size:var(--gate-detail-art)}
+[data-gate-group=workspace] [data-thread-details-block] :is(button,span.h-8) {
+  font:600 var(--gate-label-size)/1.15 var(--gate-book-face);
+  color:#341f11;
+}
+[data-gate-group=workspace] [data-thread-details-block] :is(button,span):has(> [data-gate-machine]) {
+  font-size:1rem;min-height:var(--gate-row-height);
+}
+[data-gate-group=workspace] [data-thread-details-block] :is([data-gate-mark=folder],[data-gate-mark=worktree]) {--gate-mark-size:23px}
+/* Drafts add a disclosure arrow after the folder. The entire row opens
+   the menu, so reclaim the extra padding without shrinking its hit area. */
+[data-gate-group=workspace] [data-thread-details-block] button[data-composer-context-control]:has([data-gate-machine]) {
+  & > [data-slot=select-label] {padding-inline:8px 0;column-gap:4px}
+  & > [data-slot=select-icon] {width:22px;margin-inline-end:0}
+}
+[data-gate-group=workspace] .gate-arrow {background-image:var(--gate-etching-down)}
+[data-gate-group=workspace] [data-gate-machine] {color:#3c2313}
+[data-gate-group=workspace] [data-gate-machine] svg {color:inherit;stroke-width:2.5}
+[data-gate-group=workspace] [data-gate-machine] > svg.lucide {filter:brightness(.3)}
+[data-gate-group=workspace] :is(button:active,[data-popup-open]) .gate-arrow {translate:0 1px}
+[data-gate-group=workspace] :is(button:hover,button:focus-visible) [data-gate-mark] {filter:brightness(.38) contrast(1.14)}
+[data-gate-group=versionControl] [data-thread-details-block] button:has([data-gate-mark]) {
+  font:500 var(--gate-label-size)/1.12 var(--gate-book-face);
+  text-shadow:var(--gate-label-shadow);
+  border-radius:1px;
+}
+[data-gate-group=versionControl] [data-thread-details-block] button:has([data-gate-mark=compare]) {
+  font-size:1rem;
+  & > .flex {column-gap:5px}
+  & [role=group][aria-label] {gap:6px;padding-inline-start:3px}
+}
+[data-gate-group=versionControl] [data-slot=select-icon] > svg {opacity:1}
+[data-gate-group] [data-thread-details-block] :is(button,[role=combobox]):focus-visible {
+  outline:1px solid currentColor;outline-offset:-2px;
+}
+[data-gate-card] svg:is([data-gate-machine=laptop],[data-gate-machine=desktop]) {
+  background:var(--gate-glyph) center/contain no-repeat;
+  filter:brightness(0) saturate(100%) invert(82%) sepia(33%) saturate(575%) hue-rotate(352deg) drop-shadow(0 1px #020302);
+}
+[data-gate-card] svg:is([data-gate-machine=laptop],[data-gate-machine=desktop]) > * {visibility:hidden}
+
+[data-right-panel-tabbar] [data-active-tab][data-selected-tab] {
+  box-shadow:inset 0 0 0 1px #bd9559;
+  color:#ffe5ae;
+}
+[data-file-browser-panel] {background:var(--gate-bed);color:var(--gate-ivory)}
+[data-right-panel-surface-content] :is([data-file-breadcrumbs],[data-file-browser-panel] > [data-surface-subheader]) {
+  background:var(--gate-floor);
+  box-shadow:var(--gate-mid);
+  border-bottom:1px solid #806b47;
+  color:var(--gate-ivory);
+  --contrast-muted-foreground:#d5c9ad;
+}
+[data-file-browser-panel] [data-surface-subheader] :is(input,[role=searchbox])::placeholder {color:#d6c9ac;opacity:1}
+[data-file-browser-panel] [data-surface-subheader] button {
+  color:#f2d38b;
+  border-radius:0;
+  background:var(--gate-icon-socket) center/contain no-repeat;
+}
+[data-file-browser-panel] [data-surface-subheader] button:enabled:hover {filter:brightness(1.3)}
+[data-file-browser-panel] [data-surface-subheader] button:enabled:active {background-image:var(--gate-icon-socket-press)}
+[data-file-breadcrumbs] [data-current-file-crumb=true] {color:#ffe2a2}
+
+[data-surface-subheader]:has(> [data-file-breadcrumbs]) {
+  background:var(--gate-floor);
+  color:var(--gate-ivory);
+  box-shadow:var(--gate-mid);
+  border-bottom-color:#856c41;
+}
+[data-surface-subheader]:has([data-file-breadcrumbs]) [data-file-breadcrumbs] {
+  border:0 solid;
+  box-shadow:none;
+  background:none;
+}
+[data-surface-subheader]:has([data-file-breadcrumbs]) button:has(> svg[data-gate-inlay]) {
+  border-radius:0;
+  background:var(--gate-icon-socket) center/contain no-repeat;
+}
+[data-surface-subheader]:has([data-file-breadcrumbs]) button:has(> svg[data-gate-inlay]):is(:active,[aria-pressed=true]) {
+  background-image:var(--gate-icon-socket-press);
+}
+[data-surface-subheader] button:has(> svg[data-gate-inlay]) {padding:0}
+[data-surface-subheader] button > svg[data-gate-inlay] {
+  width:76%;height:76%;max-width:22px;max-height:22px;
+}
+[data-surface-subheader] button[data-gate-file-editor] {
+  background:var(--gate-icon-book) center/contain no-repeat;
+  border-radius:0;
+  border-color:transparent;
+  box-shadow:none;
+}
+[data-surface-subheader] button[data-gate-file-editor]:active {background-image:var(--gate-icon-book-press)}
+[data-surface-subheader]:has(button[data-gate-file-editor]) [data-toolbar-control]:not([data-gate-file-editor]) {
+  background:var(--gate-icon-down) center/contain no-repeat;
+  border-color:transparent;
+  box-shadow:none;
+  border-radius:0;
+}
+[data-surface-subheader]:has(button[data-gate-file-editor]) [data-toolbar-control] > svg {visibility:hidden}
+[data-surface-subheader] button:enabled:is(:has(> svg[data-gate-inlay]),[data-toolbar-control]):hover {filter:brightness(1.26)}
+
+/* The details pane can mount in the sidebar or in a popover. Preserve T3's
+   list heights, split buttons, status colors and independent drag handles. */
+[data-thread-details-unit]:not([data-gate-group]) [data-thread-details-block] > section {
+  --muted-foreground:#d8cfb7;
+  --secondary-label:#dfd3b5;
+  --contrast-muted-foreground:#d8cfb7;
+  --contrast-foreground:#f1e8d0;
+  margin:0 .45rem .45rem;
+  padding:.42rem .38rem .55rem;
+  border:0 solid;
+  border-image:var(--gate-hollow);
+  color:var(--gate-ivory);
+  background:var(--gate-floor);
+  box-shadow:var(--gate-deep);
+}
+[data-thread-details-block] > section > div:first-child > h3 {
+  color:#f3ce89;
+  font:600 1rem/1.2 var(--gate-label-face);
+  font-variant:small-caps;
+  letter-spacing:.032em;
+  text-shadow:var(--gate-label-shadow);
+}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) > div:first-child {
+  min-height:1.75rem;
+  padding-inline:.54rem;
+  margin-bottom:1px;
+}
+[data-thread-details-card] [data-thread-side-chats-panel] > div:first-child > h3 {font-size:var(--gate-label-size)}
+:is([data-thread-side-chats-panel],[data-thread-relationships-panel]) li:has([data-gate-relationship]),
+:is([data-thread-side-chats-panel],[data-thread-relationships-panel]) li button:has([data-gate-relationship]) {height:calc(var(--gate-row-height) + 2px)}
+:is([data-thread-side-chats-panel],[data-thread-relationships-panel]) li button .text-sm {font-size:var(--gate-label-size);line-height:1.25}
+[data-thread-side-chats-panel] > div:first-child::after {
+  content:"";
+  flex:1;
+  block-size:2px;
+  background:linear-gradient(90deg,#ad8348b8,transparent 99%) top/100% 1px no-repeat,
+    linear-gradient(90deg,#080804,transparent) bottom/100% 1px no-repeat;
+}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button:not([aria-haspopup]) {
+  color:#f7e8c5;
+  font:500 1rem/1.2 var(--gate-book-face);
+  text-shadow:var(--gate-label-shadow);
+  border-radius:1px;
+  padding-inline:.5rem .6rem;
+}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button .text-2xs {
+  font:500 var(--gate-caption-size)/1.3 var(--gate-caption-face);
+  font-variant-numeric:tabular-nums;
+}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button .text-muted-foreground {color:#dbd1ba}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button .text-destructive {color:#ffb39a}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button:is(:hover,:focus-visible) {
+  color:#fff0c5;
+  background-image:linear-gradient(90deg,#49371f,#362c1f 68%,#25241b);
+  box-shadow:inset 0 0 0 1px #927142,inset 0 0 8px #150e07;
+}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button:focus-visible {
+  outline:2px solid #f3cf80;outline-offset:-2px;
+}
+:is([data-thread-relationships-panel],[data-thread-side-chats-panel]) li button:active {
+  background-image:linear-gradient(#241b0e,#2d2519);
+  box-shadow:var(--gate-deep);
+}
+[data-thread-details-card] [data-gate-relationship=symbol],
+[data-thread-details-card] [data-gate-relationship=symbol] > svg {
+  width:30px;height:30px;
+}
+[data-thread-side-chats-panel] li button:is(:hover,:focus-visible) svg.lucide-messages-square {filter:brightness(1.24)}
+[data-thread-side-chats-panel] li button:active svg.lucide-messages-square {background-image:var(--gate-icon-talk-press);filter:none}
+[data-thread-details-card] [data-gate-relationship=symbol] [data-gate-activity] {
+  border-color:#0b110f;
+  right:-2px;
+  box-shadow:0 0 0 1px #9d7946;
+}
+[data-thread-details-card] [data-gate-relationship=symbol] [data-gate-activity]:not([class*="-top-"]) {bottom:-1px}
+[data-gate-activity][class*="bg-muted-foreground"] {background:#bbb29c}
+[data-gate-activity]:is([data-gate-activity=running],[data-gate-activity=in_progress]) {background:#ffce63}
+[data-gate-activity=completed] {background:#a2d47e}
+[data-gate-activity]:is([data-gate-activity=failed],[data-gate-activity=error]) {background:#ff865e}

@@ -1,0 +1,792 @@
+{
+  "columns": 16,
+  "rows": 13,
+  "names": {
+    "activity": {
+      "state": true
+    },
+    "alarm-clock": {
+      "cell": 0
+    },
+    "alarm-clock-off": {
+      "cell": 1
+    },
+    "app-window": {
+      "cell": 2
+    },
+    "archive": {
+      "cell": 3
+    },
+    "archive-x": {
+      "cell": 4
+    },
+    "arrow-down": {
+      "cell": 5
+    },
+    "arrow-down-up": {
+      "cell": 6
+    },
+    "arrow-left": {
+      "cell": 7
+    },
+    "arrow-right": {
+      "cell": 8
+    },
+    "arrow-right-left": {
+      "cell": 9
+    },
+    "arrow-up": {
+      "cell": 10
+    },
+    "arrow-up-down": {
+      "cell": 11
+    },
+    "arrow-up-left": {
+      "cell": 12
+    },
+    "arrow-up-right": {
+      "cell": 13
+    },
+    "at-sign": {
+      "cell": 14
+    },
+    "audio-lines": {
+      "state": true
+    },
+    "battery": {
+      "state": true
+    },
+    "blocks": {
+      "cell": 15
+    },
+    "book-open": {
+      "asset": "icon-book"
+    },
+    "bookmark": {
+      "cell": 16
+    },
+    "bot": {
+      "asset": "icon-party"
+    },
+    "box": {
+      "cell": 17
+    },
+    "brain": {
+      "cell": 18
+    },
+    "bug": {
+      "cell": 19
+    },
+    "building": {
+      "cell": 20
+    },
+    "cable": {
+      "cell": 21
+    },
+    "calendar": {
+      "cell": 22
+    },
+    "calendar-arrow-down": {
+      "cell": 23
+    },
+    "calendar-arrow-up": {
+      "cell": 24
+    },
+    "calendar-clock": {
+      "cell": 25
+    },
+    "camera": {
+      "cell": 26
+    },
+    "chart-no-axes-column": {
+      "asset": "metal-usage"
+    },
+    "check": {
+      "state": true
+    },
+    "check-check": {
+      "state": true
+    },
+    "chevron-down": {
+      "cell": 27
+    },
+    "chevron-left": {
+      "cell": 28
+    },
+    "chevron-right": {
+      "cell": 29
+    },
+    "chevron-up": {
+      "cell": 30
+    },
+    "chevrons-down-up": {
+      "cell": 31
+    },
+    "chevrons-left-right-ellipsis": {
+      "cell": 32
+    },
+    "chevrons-up-down": {
+      "cell": 33
+    },
+    "circle": {
+      "state": true
+    },
+    "circle-alert": {
+      "state": true
+    },
+    "circle-arrow-up": {
+      "cell": 34
+    },
+    "circle-check": {
+      "state": true
+    },
+    "circle-dashed": {
+      "state": true
+    },
+    "circle-dot": {
+      "state": true
+    },
+    "circle-dot-dashed": {
+      "state": true
+    },
+    "circle-question-mark": {
+      "cell": 35
+    },
+    "circle-slash": {
+      "state": true
+    },
+    "circle-stop": {
+      "state": true
+    },
+    "circle-x": {
+      "state": true
+    },
+    "clipboard-copy": {
+      "asset": "metal-copy"
+    },
+    "clock": {
+      "cell": 36
+    },
+    "clock-alert": {
+      "cell": 37
+    },
+    "clock3": {
+      "cell": 38
+    },
+    "cloud": {
+      "cell": 39
+    },
+    "cloud-download": {
+      "cell": 40
+    },
+    "cloud-off": {
+      "cell": 41
+    },
+    "cloud-upload": {
+      "cell": 42
+    },
+    "code": {
+      "cell": 43
+    },
+    "code-xml": {
+      "cell": 44
+    },
+    "columns2": {
+      "cell": 45
+    },
+    "copy": {
+      "asset": "metal-copy"
+    },
+    "corner-left-up": {
+      "asset": "metal-reply"
+    },
+    "corner-up-right": {
+      "asset": "metal-steer"
+    },
+    "cpu": {
+      "cell": 46
+    },
+    "database": {
+      "cell": 47
+    },
+    "download": {
+      "asset": "metal-pull"
+    },
+    "earth": {
+      "asset": "icon-compass"
+    },
+    "ellipsis": {
+      "cell": 48
+    },
+    "ellipsis-vertical": {
+      "cell": 49
+    },
+    "eraser": {
+      "cell": 50
+    },
+    "external-link": {
+      "cell": 51
+    },
+    "eye": {
+      "cell": 52
+    },
+    "eye-off": {
+      "cell": 53
+    },
+    "file": {
+      "cell": 54
+    },
+    "file-braces": {
+      "cell": 55
+    },
+    "file-code-corner": {
+      "cell": 56
+    },
+    "file-diff": {
+      "asset": "metal-compare"
+    },
+    "file-search": {
+      "cell": 57
+    },
+    "file-spreadsheet": {
+      "cell": 58
+    },
+    "file-text": {
+      "cell": 59
+    },
+    "files": {
+      "asset": "metal-projects"
+    },
+    "film": {
+      "cell": 60
+    },
+    "fingerprint-pattern": {
+      "cell": 61
+    },
+    "flask-conical": {
+      "cell": 62
+    },
+    "flask-conical-off": {
+      "cell": 63
+    },
+    "fold-vertical": {
+      "cell": 64
+    },
+    "folder": {
+      "asset": "metal-projects"
+    },
+    "folder-closed": {
+      "cell": 65
+    },
+    "folder-code": {
+      "cell": 66
+    },
+    "folder-git": {
+      "cell": 67
+    },
+    "folder-git2": {
+      "cell": 68
+    },
+    "folder-open": {
+      "asset": "metal-projects"
+    },
+    "folder-plus": {
+      "cell": 69
+    },
+    "folder-search": {
+      "cell": 70
+    },
+    "folder-tree": {
+      "asset": "metal-projects"
+    },
+    "folder-x": {
+      "cell": 71
+    },
+    "gauge": {
+      "cell": 72
+    },
+    "git-branch": {
+      "asset": "metal-branch"
+    },
+    "git-branch-plus": {
+      "cell": 73
+    },
+    "git-commit-horizontal": {
+      "cell": 74
+    },
+    "git-fork": {
+      "asset": "metal-fork"
+    },
+    "git-merge": {
+      "state": true
+    },
+    "git-pull-request-arrow": {
+      "asset": "metal-request"
+    },
+    "git-pull-request-closed": {
+      "state": true
+    },
+    "git-pull-request-draft": {
+      "state": true
+    },
+    "globe": {
+      "asset": "icon-compass"
+    },
+    "grip-vertical": {
+      "cell": 75
+    },
+    "hammer": {
+      "cell": 76
+    },
+    "hard-drive": {
+      "cell": 77
+    },
+    "hash": {
+      "cell": 78
+    },
+    "headphones": {
+      "cell": 79
+    },
+    "history": {
+      "cell": 80
+    },
+    "hourglass": {
+      "cell": 81
+    },
+    "house": {
+      "cell": 82
+    },
+    "image": {
+      "cell": 83
+    },
+    "inbox": {
+      "cell": 84
+    },
+    "info": {
+      "cell": 85
+    },
+    "key-round": {
+      "cell": 86
+    },
+    "keyboard": {
+      "cell": 87
+    },
+    "languages": {
+      "cell": 88
+    },
+    "laptop": {
+      "cell": 89
+    },
+    "layers": {
+      "cell": 90
+    },
+    "lightbulb": {
+      "cell": 91
+    },
+    "link": {
+      "asset": "metal-link"
+    },
+    "link2": {
+      "asset": "metal-link"
+    },
+    "link2-off": {
+      "cell": 92
+    },
+    "list-checks": {
+      "cell": 93
+    },
+    "list-filter": {
+      "cell": 94
+    },
+    "list-plus": {
+      "asset": "metal-queue"
+    },
+    "list-todo": {
+      "cell": 95
+    },
+    "list-tree": {
+      "cell": 96
+    },
+    "loader-circle": {
+      "state": true
+    },
+    "lock": {
+      "asset": "icon-lock"
+    },
+    "lock-open": {
+      "cell": 97
+    },
+    "log-in": {
+      "cell": 98
+    },
+    "mail": {
+      "cell": 99
+    },
+    "mail-open": {
+      "cell": 100
+    },
+    "maximize": {
+      "cell": 101
+    },
+    "maximize2": {
+      "cell": 102
+    },
+    "memory-stick": {
+      "cell": 103
+    },
+    "message-circle": {
+      "asset": "icon-talk"
+    },
+    "message-circle-question-mark": {
+      "cell": 104
+    },
+    "message-square": {
+      "asset": "icon-talk"
+    },
+    "message-square-dashed": {
+      "cell": 105
+    },
+    "message-square-off": {
+      "cell": 106
+    },
+    "message-square-plus": {
+      "cell": 107
+    },
+    "message-square-text": {
+      "cell": 108
+    },
+    "message-square-warning": {
+      "cell": 109
+    },
+    "messages-square": {
+      "asset": "icon-talk"
+    },
+    "mic": {
+      "asset": "metal-microphone"
+    },
+    "mic-off": {
+      "cell": 110
+    },
+    "minimize2": {
+      "cell": 111
+    },
+    "minus": {
+      "cell": 112
+    },
+    "monitor": {
+      "cell": 113
+    },
+    "monitor-smartphone": {
+      "cell": 114
+    },
+    "monitor-up": {
+      "cell": 115
+    },
+    "moon": {
+      "cell": 116
+    },
+    "mouse-pointer-click": {
+      "cell": 117
+    },
+    "mouse-pointer2": {
+      "cell": 118
+    },
+    "move-up-right": {
+      "cell": 119
+    },
+    "octagon-alert": {
+      "state": true
+    },
+    "octagon-x": {
+      "state": true
+    },
+    "package": {
+      "cell": 120
+    },
+    "package-plus": {
+      "cell": 121
+    },
+    "paintbrush": {
+      "cell": 122
+    },
+    "palette": {
+      "cell": 123
+    },
+    "panel-left": {
+      "cell": 124
+    },
+    "panel-left-close": {
+      "cell": 125
+    },
+    "panel-right": {
+      "cell": 126
+    },
+    "panels-top-left": {
+      "cell": 127
+    },
+    "paperclip": {
+      "cell": 128
+    },
+    "pause": {
+      "cell": 129
+    },
+    "pen-line": {
+      "cell": 130
+    },
+    "pencil": {
+      "cell": 131
+    },
+    "picture-in-picture2": {
+      "cell": 132
+    },
+    "pilcrow": {
+      "cell": 133
+    },
+    "pin": {
+      "cell": 134
+    },
+    "pin-off": {
+      "cell": 135
+    },
+    "play": {
+      "asset": "metal-play"
+    },
+    "plug": {
+      "cell": 136
+    },
+    "plug2": {
+      "cell": 137
+    },
+    "plus": {
+      "asset": "metal-plus"
+    },
+    "power": {
+      "cell": 138
+    },
+    "presentation": {
+      "cell": 139
+    },
+    "qr-code": {
+      "cell": 140
+    },
+    "quote": {
+      "cell": 141
+    },
+    "radio-tower": {
+      "cell": 142
+    },
+    "redo2": {
+      "cell": 143
+    },
+    "refresh-cw": {
+      "cell": 144
+    },
+    "reply": {
+      "asset": "metal-reply"
+    },
+    "rotate-ccw": {
+      "cell": 145
+    },
+    "rotate-cw": {
+      "cell": 146
+    },
+    "route": {
+      "cell": 147
+    },
+    "rows3": {
+      "cell": 148
+    },
+    "scale": {
+      "asset": "icon-balance"
+    },
+    "scan": {
+      "cell": 149
+    },
+    "screen-rotation": {
+      "cell": 150
+    },
+    "scroll-text": {
+      "asset": "icon-scroll"
+    },
+    "search": {
+      "asset": "metal-search"
+    },
+    "send": {
+      "cell": 151
+    },
+    "server": {
+      "cell": 152
+    },
+    "settings": {
+      "cell": 153
+    },
+    "settings2": {
+      "cell": 154
+    },
+    "shield": {
+      "cell": 155
+    },
+    "shield-check": {
+      "cell": 156
+    },
+    "shield-off": {
+      "cell": 157
+    },
+    "shield-question-mark": {
+      "cell": 158
+    },
+    "shuffle": {
+      "cell": 159
+    },
+    "sliders-horizontal": {
+      "cell": 160
+    },
+    "smartphone": {
+      "asset": "metal-device"
+    },
+    "smile-plus": {
+      "cell": 161
+    },
+    "snap-shot": {
+      "cell": 162
+    },
+    "square": {
+      "state": true
+    },
+    "square-arrow-down-left": {
+      "cell": 163
+    },
+    "square-arrow-out-up-right": {
+      "cell": 164
+    },
+    "square-dashed": {
+      "state": true
+    },
+    "square-menu": {
+      "cell": 165
+    },
+    "square-pen": {
+      "asset": "icon-quill"
+    },
+    "square-split-horizontal": {
+      "cell": 166
+    },
+    "square-split-vertical": {
+      "cell": 167
+    },
+    "square-terminal": {
+      "asset": "metal-terminal"
+    },
+    "star": {
+      "cell": 168
+    },
+    "sun": {
+      "cell": 169
+    },
+    "table2": {
+      "cell": 170
+    },
+    "tag": {
+      "cell": 171
+    },
+    "target": {
+      "cell": 172
+    },
+    "terminal": {
+      "asset": "metal-terminal"
+    },
+    "text-align-start": {
+      "cell": 173
+    },
+    "text-search": {
+      "cell": 174
+    },
+    "text-wrap": {
+      "asset": "metal-wrap"
+    },
+    "ticket": {
+      "cell": 175
+    },
+    "timer": {
+      "cell": 176
+    },
+    "trash2": {
+      "cell": 177
+    },
+    "trending-down": {
+      "state": true
+    },
+    "trending-up": {
+      "state": true
+    },
+    "triangle-alert": {
+      "state": true
+    },
+    "type": {
+      "cell": 178
+    },
+    "undo2": {
+      "cell": 179
+    },
+    "unfold-vertical": {
+      "cell": 180
+    },
+    "ungroup": {
+      "cell": 181
+    },
+    "unlink2": {
+      "cell": 182
+    },
+    "unplug": {
+      "cell": 183
+    },
+    "upload": {
+      "asset": "metal-push"
+    },
+    "user": {
+      "cell": 184
+    },
+    "user-check": {
+      "cell": 185
+    },
+    "user-lock": {
+      "cell": 186
+    },
+    "user-plus": {
+      "cell": 187
+    },
+    "user-round": {
+      "asset": "icon-profile"
+    },
+    "user-round-x": {
+      "cell": 188
+    },
+    "users": {
+      "asset": "icon-party"
+    },
+    "volume-off": {
+      "cell": 189
+    },
+    "volume-x": {
+      "cell": 190
+    },
+    "volume2": {
+      "cell": 191
+    },
+    "wifi-off": {
+      "cell": 192
+    },
+    "workflow": {
+      "asset": "metal-workflow"
+    },
+    "wrench": {
+      "cell": 193
+    },
+    "x": {
+      "cell": 194
+    },
+    "zap": {
+      "cell": 195
+    }
+  }
+}

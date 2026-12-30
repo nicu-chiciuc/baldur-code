@@ -1,0 +1,251 @@
+/* The perimeter belongs to the viewport. The message list scrolls inside it. */
+[data-chat-canvas],[data-assistant-citation-viewport] {background:var(--gate-bed)}
+/* Reserve the inside of the metal frame. A scrolled line should meet a clean
+ * clipping edge instead of having the top rail cross its letters. */
+[data-assistant-citation-viewport] {padding-block:11px 9px}
+.messages-timeline-scroll {background:transparent}
+.messages-timeline-scroll::-webkit-scrollbar {width:12px}
+.messages-timeline-scroll::-webkit-scrollbar:vertical {background:var(--gate-gutter)}
+.messages-timeline-scroll::-webkit-scrollbar-thumb:vertical {
+  border-radius:0;
+  background:var(--gate-thumb);
+  border-block:2px solid #3a2b11;
+}
+.messages-timeline-scroll::-webkit-scrollbar-button:vertical:single-button {
+  display:block;height:14px;background:var(--gate-icon-up) center / contain no-repeat;
+}
+.messages-timeline-scroll::-webkit-scrollbar-button:vertical:single-button:increment {background-image:var(--gate-icon-down)}
+:is([data-assistant-citation-viewport],[data-gate-empty-thread])::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:3;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,100% 2px,calc(100% - 12px) 2px,calc(100% - 12px) calc(100% - 2px),100% calc(100% - 2px),100% 100%,0 100%);
+  border:0 solid;
+  border-image:var(--gate-inlay);
+  box-shadow:inset 0 0 18px 4px #020604;
+}
+[data-user-message-bubble] {
+  background:linear-gradient(#27312baf,#19241dc9),var(--gate-stone) center 12% / 492px 460px;
+  color:#f6eace;
+  border:1px solid #736443;
+  border-radius:1px;
+  box-shadow:inset 1px 1px 1px #67644f,inset -1px -1px #171910,0 0 0 1px #060806,0 3px 7px #030704b3;
+  text-shadow:0 1px 1px #11150d;
+  font:1.04rem/1.45 var(--gate-book-face);
+}
+[data-message-role=assistant] {container:answer / inline-size}
+[data-gate-answer] {--gate-face-size:3.12rem}
+[data-gate-answer]:has([data-gate-speaker]) {
+  padding-inline-start:calc(var(--gate-face-size) + .8rem);
+  min-height:calc(var(--gate-face-size) * 1.36);
+}
+[data-gate-speaker] {
+  color:var(--gate-green);
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font:600 1.15rem/1.25 var(--gate-label-face);
+  font-variant:small-caps;
+  letter-spacing:.02em;
+  text-shadow:var(--gate-label-shadow);
+  margin:0 0 .13rem;
+}
+[data-gate-speaker] .gate-face {
+  position:absolute;inset-inline-start:0;top:.13rem;
+}
+[data-gate-speaker] span[dir] {
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;max-width:100%;
+}
+[data-gate-speaker]::after {
+  content:"";height:1px;width:min(7rem,25%);background:linear-gradient(90deg,#ac854e,transparent);
+}
+[data-gate-answer] .chat-markdown {
+  font:1.05rem/1.48 var(--gate-book-face);
+  font-variant-numeric:lining-nums;
+  color:var(--gate-ivory);
+  text-shadow:0 1px 1px #050606;
+}
+.chat-markdown :is(h1,h2,h3,h4,h5,h6,strong,b) {color:var(--gate-gold)}
+.chat-markdown :is(h1,h2,h3,h4,h5,h6) {font-family:var(--gate-label-face)}
+.chat-markdown :is(a,[role=link]) {color:#9ed7c0;text-decoration-color:#668e79}
+.chat-markdown :is(a,[role=link]):hover {color:#cef3d7}
+.chat-markdown :is(hr,blockquote) {border-color:#796344}
+.chat-markdown :is(pre,code,kbd,button,textarea,select,input) {text-shadow:none}
+.chat-markdown :is(code:not(pre code),kbd) {
+  background:#202920;
+  color:#efcf9c;
+  border:1px solid #424b3b;
+  border-radius:2px;
+  padding:.03rem .25rem;
+}
+.chat-markdown .chat-markdown-codeblock {
+  border-radius:1px;
+  background:#0e1614;
+  border:1px solid #635d42;
+  box-shadow:inset 1px 1px 6px 1px #060a08,0 1px 1px #544931,0 2px 3px #040706;
+  font-family:var(--gate-caption-face);
+  text-shadow:none;
+}
+.chat-markdown .chat-markdown-codeblock-header {
+  color:var(--gate-gold);
+  padding-block:.2rem;
+  background:var(--gate-floor);
+  box-shadow:inset 0 -1px #4c4935,inset 0 1px 0 #79785d;
+}
+.chat-markdown .chat-markdown-codeblock pre {line-height:1.52}
+@container answer (width < 500px) {
+  [data-gate-answer] {--gate-face-size:2.38rem}
+  [data-gate-answer] .chat-markdown {font-size:1.02rem}
+}
+@container answer (width < 460px) {
+  [data-gate-answer]:has([data-gate-speaker]) {padding-inline-start:.25rem}
+  [data-gate-speaker] {--gate-face-size:1.6rem;min-height:2.15rem;padding-inline-start:2rem}
+}
+@media(max-width:639px) {
+  :is([data-assistant-citation-viewport],[data-gate-empty-thread])::after {border-image:var(--gate-thin)}
+}
+@media(forced-colors:active) {
+  :is([data-assistant-citation-viewport],[data-gate-empty-thread])::after {display:none}
+}
+[data-gate-divider] > span[aria-hidden=true] {
+  height:3px;
+  position:relative;
+  background:none;
+}
+[data-gate-divider] > span[aria-hidden=true]::before {
+  content:"";position:absolute;inset:0;
+  background:var(--gate-crossbar);
+  mask-image:linear-gradient(90deg,transparent,black 66%);
+}
+[data-gate-divider] > span[aria-hidden=true]:last-child {transform:scaleX(-1)}
+[data-gate-divider] > span[aria-hidden=true]::after {
+  position:absolute;content:"";inset:-7px -3px auto auto;
+  width:17px;height:17px;
+  background:var(--gate-icon-gem) center/contain no-repeat;
+}
+[data-gate-divider=neutral] {color:#d6c698;font-family:var(--gate-book-face);font-size:.9rem}
+@media(width > 960px) {
+  [data-side-chat-pane] [data-gate-divider=neutral] {font-size:1rem}
+}
+[data-gate-divider] > button {border-radius:1px;box-shadow:var(--gate-mid);background:var(--gate-floor)}
+[data-gate-divider] > button:hover {color:var(--gate-gold);background:var(--gate-masonry)}
+[data-user-message-bubble] .chat-markdown {font-family:var(--gate-book-face);color:#f5ecd6}
+:is([data-message-role=assistant],[data-gate-answer]) button:is([data-gate-inlay=copy],[data-gate-inlay=fork],[data-gate-inlay=reply],[data-gate-inlay=done]) {
+  width:30px;height:26px;padding:0;
+  & > svg {
+    width:var(--gate-reply-art);height:var(--gate-reply-art);
+    max-width:var(--gate-reply-art);max-height:var(--gate-reply-art);
+  }
+}
+[data-message-role=assistant] p.text-muted-foreground.text-xs {font-size:var(--gate-meta-size)}
+[data-gate-answer] .chat-markdown :is(.chat-markdown-codeblock-header, .chat-markdown-codeblock-header button) {color:#d2c7a6}
+[data-gate-answer] .chat-markdown-codeblock-header button:not([data-gate-mark]) {border-radius:1px}
+.chat-markdown-codeblock-header [data-gate-mark] {--gate-mark-size:var(--gate-detail-art)}
+.chat-markdown-codeblock-header [data-gate-mark][aria-pressed=true] {box-shadow:inset 0 0 0 1px #c59e55}
+.chat-markdown-codeblock-header [data-gate-language] > :first-child {display:none}
+.chat-markdown-codeblock-header [data-gate-language]::before {
+  content:"";
+  flex:none;
+  width:26px;height:26px;
+  background:var(--gate-icon-quill) center/contain no-repeat;
+}
+[data-thread-terminal-drawer] {
+  border-block-start:6px solid #1f2b27;
+  border-image:var(--gate-slab) 8 0 0 / 6px 0 0 round;
+}
+[data-gate-terminal-tools] > div {
+  border:0 solid;
+  border-image:var(--gate-keycap);
+  border-radius:0;
+  padding:3px;
+  color:var(--gate-gold);
+  background:var(--gate-basalt);
+  box-shadow:0 1px 4px #000c;
+}
+[data-gate-terminal-tools] button {color:var(--gate-gold)}
+[data-gate-terminal-tools] button:enabled:hover {background:#0c1312aa;color:#ffdfa5}
+
+.chat-markdown-codeblock-header [data-gate-language] {line-height:1.1}
+.chat-markdown-codeblock-header [data-gate-language]::after {
+  content:attr(data-gate-language);
+  color:#ffe3ac;
+  font:600 1rem/1.16 var(--gate-label-face);
+  font-variant:small-caps;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  letter-spacing:.016em;
+  text-shadow:var(--gate-label-shadow);
+}
+[data-minimap-strip] {
+  border-radius:0;
+  background-color:#886537;
+  box-shadow:0 1px #151008;
+}
+[data-minimap-strip][data-in-view=true] {background-color:#d5ae63}
+[data-testid=timeline-minimap] [data-gate-icon] {--gate-size:19px}
+[data-testid=timeline-minimap] .dropdown-glass {border:1px solid #886a3d}
+@container answer (width < 302px) {
+  .chat-markdown-codeblock-header [data-gate-language]::after {display:none}
+}
+
+[data-gate-empty-thread] {
+  background:radial-gradient(ellipse at 42% 45%,#4c462625,transparent 60%),var(--gate-bed);
+}
+[data-gate-empty-thread] .gate-illustrated-scroll {
+  padding:0;
+  min-height:0;
+  flex:0 1 auto;
+  width:min(92%,512px,56vh);
+}
+[data-gate-empty-thread] [data-slot=empty-media] {display:none}
+[data-gate-empty-thread] [data-slot=empty-header] {
+  /* Unstack the notice and the drawing when a short viewport also has a setup banner. */
+  margin-top:clamp(0px,calc(860px - 100vh),68px);
+}
+[data-slot=alert].alert-glass[data-variant=default] {
+  border:0 solid;
+  border-image:var(--gate-thin);
+  border-radius:0;
+  color:var(--gate-ivory);
+  background:var(--gate-floor);
+  text-shadow:var(--gate-label-shadow);
+  box-shadow:0 2px 6px #000b;
+  padding:13px 17px;
+}
+[data-slot=alert].alert-glass[data-variant=default]::before {background:none;backdrop-filter:none;border:none}
+[data-slot=alert].alert-glass[data-variant=default] [data-slot=alert-title] {color:var(--gate-gold)}
+[data-slot=alert].alert-glass[data-variant=default] [data-slot=alert-description] {color:var(--gate-pale)}
+[data-slot=alert].alert-glass[data-variant=default] [data-slot=alert-description] button {
+  border:0 solid;
+  border-image:var(--gate-keycap);
+  border-radius:0;
+  color:#ffe09e;
+  text-shadow:var(--gate-label-shadow);
+  background:var(--gate-basalt);
+  height:auto;
+  padding:7px 16px;
+  font:600 1rem/1 var(--gate-label-face);
+  font-variant:small-caps;
+}
+[data-slot=alert].alert-glass[data-variant=default] button:hover {color:#ffecbc;box-shadow:inset 0 0 0 1px #ac8140}
+[data-slot=alert].alert-glass[data-variant=default] [data-slot=alert-description] button:active {border-image:var(--gate-keycap-down)}
+@media(max-height:580px) {
+  [data-gate-empty-thread] .gate-illustrated-scroll > div:last-child {
+    min-height:0; margin-top:50px;
+    border-image:var(--gate-thin);background:var(--gate-floor);
+    padding:1rem;
+  }
+  [data-gate-empty-thread] .gate-illustrated-scroll > div:last-child::before {display:none}
+  [data-gate-empty-thread] .gate-illustrated-scroll > div:last-child > * {color:var(--gate-ivory)}
+}
+
+/* Keep the reply actions at their native size. They appear on focus or hover. */
+button:is([data-gate-inlay=copy],[data-gate-inlay=done],[data-gate-inlay=fork],[data-gate-inlay=reply]) > svg {
+  width:16px;height:16px;filter:drop-shadow(0 1px 1px #030402);
+}
+button:is([data-gate-inlay=copy],[data-gate-inlay=fork],[data-gate-inlay=reply]):is(:hover,:focus-visible) > svg {
+  filter:brightness(1.25) drop-shadow(0 1px 1px #020301);
+}

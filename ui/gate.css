@@ -1,0 +1,315 @@
+@import "./art.css";
+@import "./forms.css";
+@import "./interactions.css";
+
+/* Frame and surface materials. All artwork and faces are local. */
+:root {
+  --gate-night: #0d1412;
+  --gate-basalt: #333e3c;
+  --gate-brass: #ae8450;
+  --gate-ivory: #eee5cd;
+  --gate-pale: #c5bfaa;
+  --gate-gold: #eac275;
+  --gate-green: #a5cf85;
+  --gate-alert: #f1a582;
+  --gate-walnut: #342017;
+  --gate-ink-strong:#261408;
+  --gate-ink-muted:#452714;
+  --gate-ink-plus:#063014;
+  --gate-ink-minus:#590e0a;
+  --gate-book-face: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --gate-label-face: "Hoefler Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --gate-caption-face: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --gate-fixed-face: "SF Mono", Menlo, Consolas, monospace;
+  --gate-bed: linear-gradient(180deg, #0c1310a6, #0a100fba),var(--gate-ink) 40% 10% / 462px 216px repeat;
+  --gate-floor: linear-gradient(115deg, #0c131194, #0a0e0dae),var(--gate-stone) 0 0 / 492px 460px repeat;
+  --gate-masonry: linear-gradient(#0e16142e, #0a0e0d4a),var(--gate-stone) 0 25% / 492px 460px repeat;
+  --gate-label-shadow: 0 1px 1px #020302,1px 1px 1px #020302,0 0 4px #060806;
+  --gate-deep: inset 2px 2px 5px #020403ed, inset -1px -1px 1px #848779,0 -1px 1px #070b0a;
+  --gate-edge: inset 1px 1px #999d8a, inset -1px -1px #070907, inset 0 0 3px 1px #030705, 0 2px 3px #020404c9;
+  --gate-mid: inset 1px 1px #7a8070,inset -1px -1px #121410,inset 0 0 8px #0a0d0bcc;
+  --gate-bronze: inset 0 0 0 1px #180e06, inset 0 0 0 2px #b99457, inset 0 0 0 3px #372412, inset 0 0 7px 3px #100e08,0 1px 2px #060604;
+  --gate-gleam: radial-gradient(ellipse at 20% 0%, #f6d59128, transparent 65%);
+  --gate-mark: #efbf62;
+  --gate-muted-rim: #746444;
+  --gate-slot-rim: var(--gate-icon-socket) 7 fill / 5px / 0 round;
+  --gate-box: var(--gate-slab) 9 fill / 9px / 0 round;
+  --gate-border: var(--gate-slab) 9 / 9px / 0 round;
+  --gate-inlay: var(--gate-dialogue) 14 15 10 15 / 14px 15px 10px 15px / 0 round;
+  --gate-thin: var(--gate-rail) 8 9 8 9 / 8px 9px 8px 9px / 0 round;
+  --gate-nameplate: var(--gate-plaque) 23 25 30 19 fill / 16px 19px 21px 14px / 0 stretch;
+  --gate-hollow: var(--gate-well) 9 / 7px / 0 round;
+  --gate-page: var(--gate-sheet) 26 26 30 27 fill / 23px 24px 27px 25px / 0 round;
+  --gate-parchment: var(--gate-scroll) 44 37 48 37 fill / 31px 29px 34px 29px / 0 round;
+  --gate-thumb:var(--gate-grip-small) center / 10px auto no-repeat,linear-gradient(90deg,#221807,#9b7637 36%,#d6b05c 52%,#4a3217);
+  --gate-gutter:var(--gate-rib) center / 100% auto repeat-y;
+  --gate-crossbar:linear-gradient(#080a04,#bc9857 38%,#6c5229 70%,#101108);
+  --gate-keycap: var(--gate-button) 7 fill / 6px / 0 round;
+  --gate-keycap-down: var(--gate-button-press) 7 fill / 6px / 0 round;
+  --gate-keycap-off: var(--gate-button-disabled) 7 fill / 6px / 0 round;
+}
+
+/* Leave room for each frame even when a panel is used on its own. Any host
+   selector can replace these defaults without fighting the artwork. */
+:where(.gate-slab,.gate-dialogue,.gate-well,.gate-groove,.gate-sheet,.gate-scroll) {
+  padding:18px;
+  overflow-wrap:anywhere;
+  font:1rem/1.45 var(--gate-book-face);
+}
+:where(.gate-dialogue) {padding:24px}
+:where(.gate-sheet) {padding:32px 34px 35px}
+:where(.gate-scroll) {padding:40px 38px 43px}
+:where(.gate-groove,.gate-well) {padding:14px}
+:where(.gate-slab) {text-shadow:var(--gate-label-shadow)}
+:where(.gate-sheet,.gate-scroll,.gate-dialogue,.gate-well,.gate-groove) {text-shadow:none}
+
+.gate-slab, .gate-dialogue, .gate-well, .gate-sheet, .gate-scroll, .gate-plaque,
+.gate-key, .gate-face, .gate-toggle, .gate-rule, .gate-groove, [data-gate-icon] {
+  box-sizing:border-box;
+  border-radius:0;
+  border:0 solid transparent;
+}
+.gate-slab {
+  color:var(--gate-ivory);
+  background:var(--gate-masonry);
+  border-image:var(--gate-border);
+  box-shadow:0 2px 4px #030706cc;
+}
+.gate-dialogue {
+  background:var(--gate-bed);
+  color:var(--gate-ivory);
+  border-image:var(--gate-inlay);
+  box-shadow:inset 0 0 14px 5px #020706ed;
+}
+.gate-well {
+  color:var(--gate-ivory);
+  background:var(--gate-floor);
+  border-image:var(--gate-hollow);
+  box-shadow:var(--gate-deep);
+}
+.gate-groove {
+  background:var(--gate-bed);
+  color:var(--gate-ivory);
+  border-image:var(--gate-thin);
+  box-shadow:inset 0 0 8px 4px #050805;
+}
+.gate-sheet, .gate-scroll {
+  color:var(--gate-walnut);
+  text-shadow:0 1px #f3e3b36b;
+  border-image:var(--gate-page);
+  font-family:var(--gate-book-face);
+}
+.gate-scroll {border-image:var(--gate-parchment)}
+.gate-plaque {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:.4em 1.25em .65em;
+  min-block-size:3.85em;
+  background:var(--gate-stone) center;
+  border-image:var(--gate-nameplate);
+  color:var(--gate-gold);
+  font:600 16px/1 var(--gate-label-face);
+  text-align:center;
+  font-variant:small-caps;
+  text-shadow:var(--gate-label-shadow);
+  letter-spacing:.045em;
+}
+.gate-letters {
+  max-width:100%;height:auto;display:block;user-select:none;
+  -webkit-user-drag:none;
+}
+/* The painted label resolves from the package, wherever the caller's HTML lives. */
+@media not (forced-colors:active) {
+  .gate-letters[data-gate-word="journal"] {
+    width:103px;
+    aspect-ratio:103/20;
+    background:var(--gate-type-journal) center/contain no-repeat;
+    color:transparent;
+    text-shadow:none;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+}
+.gate-rule {
+  display:block;
+  position:relative;
+  height:4px;
+  margin:0;
+}
+.gate-rule::before {
+  content:"";position:absolute;inset:0;
+  background:var(--gate-crossbar);
+  box-shadow:0 1px 1px #07080588;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.gate-rule::after {
+  content:"";position:absolute;left:50%;top:50%;
+  width:16px;height:16px;transform:translate(-50%,-50%);
+  background:var(--gate-switch-on) center/contain no-repeat;
+}
+.gate-key, [data-gate-icon], .gate-toggle {
+  display:inline-flex; align-items:center; justify-content:center; vertical-align:middle;
+  flex:none; cursor:pointer; user-select:none;
+  color:var(--gate-ivory);
+  outline-offset:2px;
+  touch-action:manipulation;
+  transition:filter 85ms ease-out;
+}
+.gate-key {
+  gap:.4em;
+  background:var(--gate-basalt);
+  border-image:var(--gate-keycap);
+  padding:5px 17px;
+  min-block-size:34px;
+  font:600 16px/1 var(--gate-label-face);
+  font-variant:small-caps;
+  letter-spacing:.03em;
+  text-shadow:var(--gate-label-shadow);
+  box-shadow:0 2px 2px #07090796;
+}
+.gate-key:is([aria-pressed="true"],[aria-selected="true"],:active,[data-pressed]) {
+  border-image:var(--gate-keycap-down); color:var(--gate-gold);
+  box-shadow:0 1px 0 #828671;
+}
+.gate-key:is([disabled],[aria-disabled="true"],[data-disabled]) {
+  border-image:var(--gate-keycap-off);
+  color:var(--gate-pale);
+}
+button[data-gate-icon], a[data-gate-icon], span[data-gate-icon] {
+  --gate-picture:var(--gate-icon);
+  background:var(--gate-picture) center/contain no-repeat;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
+  inline-size:var(--gate-size,42px);
+  block-size:var(--gate-size,42px);
+  flex-shrink:0;
+  color:#e8c782;
+}
+:is(button,a,span)[data-gate-icon]:is([aria-pressed="true"],[aria-expanded="true"],[data-selected],[aria-current="page"],[data-active="true"]) {
+  --gate-picture:var(--gate-lit);
+}
+:is(button,a,span)[data-gate-icon]:not([data-gate-icon=socket]):not([data-gate-overlay]) > svg {opacity:0}
+:is(button,a,span)[data-gate-icon] > svg {
+  max-width:60%;max-height:60%;filter:drop-shadow(0 1px 1px #010302);
+}
+:is(button,a,span)[data-gate-icon]:is(:active,[data-pressed]) {--gate-picture:var(--gate-press)}
+:is(button,a,span)[data-gate-icon]:active>svg {translate:1px 1px}
+.gate-toggle {
+  appearance:none;vertical-align:middle;margin:0;width:25px;height:25px;background:var(--gate-switch-off) center/contain no-repeat;
+}
+.gate-toggle:is(:checked,[aria-checked=true]) {background-image:var(--gate-switch-on)}
+.gate-toggle:active {background-image:var(--gate-switch-down)}
+:is(.gate-key,[data-gate-icon],.gate-toggle):is(:disabled,[aria-disabled=true],[data-disabled]) {
+  cursor:default; filter:saturate(.32) brightness(.72);
+}
+@media (hover:hover) {
+  :is(.gate-key,[data-gate-icon],.gate-toggle):not(:disabled,[aria-disabled=true],[data-disabled]):hover {filter:brightness(1.23)}
+}
+:is(.gate-key,[data-gate-icon],.gate-toggle):not(:disabled,[aria-disabled=true],[data-disabled]):active {filter:brightness(.92)}
+:is(.gate-key,[data-gate-icon],.gate-toggle):focus-visible {outline:2px solid #ffe299;outline-offset:1px}
+.gate-face {
+  --rim: #121a15;
+  display:inline-block;
+  position:relative;
+  flex:none;
+  vertical-align:middle;
+  inline-size:var(--gate-face-size,55px);
+  aspect-ratio:55/73;
+  background:var(--gate-portrait) center / 100% 100% no-repeat;
+  box-shadow:0 2px 3px #030602af;
+  pointer-events:none;
+}
+.gate-face::before {
+  content:"";position:absolute;
+  inset:8.22% 12.73%;
+  background:#192520 var(--gate-face,var(--gate-face-unknown)) center 29%/cover no-repeat;
+  box-shadow:inset 0 0 0 1px #171307, inset 0 0 4px 1px #0f0a04b0,0 0 0 1px var(--rim);
+}
+.gate-face[data-gate-state=active] {--rim:#93c669;}
+.gate-face[data-gate-state=busy] {--rim:#ebc070;}
+.gate-face[data-gate-state=waiting] {--rim:#ee7947;}
+.gate-face[data-gate-state=quiet]::before {filter:saturate(.68) brightness(.82)}
+.gate-face[data-gate-state]:not([data-gate-state=quiet])::after {
+  content:"";position:absolute;inset:4% 6%;
+  border:1px solid var(--rim);
+  box-shadow:0 0 2px #061207, inset 0 0 2px #060802ad;
+}
+.gate-face[data-gate-crop=small] {
+  aspect-ratio:1/1.15;
+  background:none;
+  box-shadow:none;
+  border-image:var(--gate-portrait) 7 fill/3px/0 round;
+}
+.gate-face[data-gate-crop=small]::before {
+  inset:2px;background-position:center 17%;
+  box-shadow:inset 0 0 0 1px #0404028c;
+}
+.gate-face[data-gate-crop=small]::after {inset:0}
+@media (prefers-reduced-motion:reduce) {
+  .gate-key, [data-gate-icon], .gate-toggle {transition:none}
+}
+@media (forced-colors:active) {
+  .gate-key, [data-gate-icon] {outline:1px solid ButtonText}
+  :is(button,a,span)[data-gate-icon]:not([data-gate-icon=socket]):not([data-gate-overlay]) > svg {opacity:1}
+  .gate-toggle {appearance:auto}
+  .gate-face {forced-color-adjust:none}
+}
+
+/* Preserve the travelers at their original aspect ratio. The middle strip
+   between the roll and the drawing can grow to accommodate long translations. */
+.gate-illustrated-scroll {
+  box-sizing:border-box;
+  width:min(100%,512px);
+  container:illustration / inline-size;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  text-shadow:none;
+  font-family:var(--gate-book-face);
+  color:#261608;
+}
+.gate-illustrated-scroll > div:last-child {
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  border:0 solid;
+  border-image:var(--gate-journey) 36 73 183 86 fill / 7.03125cqw 14.2578125cqw 35.7421875cqw 16.796875cqw / 0 stretch;
+  filter:drop-shadow(0 6px 7px #000a);
+  padding:10cqw 15.75cqw 41.5cqw 20.25cqw;
+  min-height:62.5cqw;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+}
+/* Feather a lighter writing area into the page without bleaching the
+ * illustration, masking its ragged edge or stretching the travelers. */
+.gate-illustrated-scroll > div:last-child::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:-1;
+  inset:6cqw 11cqw 32cqw 14cqw;
+  background:radial-gradient(ellipse farthest-side,#ffe6ab85 12%,#ffdfa25e 62%,#ffdf9300);
+}
+.gate-illustrated-scroll > div:last-child > :first-child:not(:only-child) {
+  margin:0;
+  font:600 clamp(1.15rem,5.7cqw,1.78rem)/1.12 var(--gate-label-face);
+  font-variant:small-caps;
+  color:#231006;
+  letter-spacing:.02em;
+}
+.gate-illustrated-scroll > div:last-child > :last-child {
+  font:clamp(.94rem,3.7cqw,1.1rem)/1.24 var(--gate-book-face);
+  margin:0;
+  color:#231106;
+}
+@media(forced-colors:active){
+ .gate-illustrated-scroll > div:last-child {border-image:none;filter:none;padding:2rem;min-height:0}
+ .gate-illustrated-scroll > div:last-child::before {display:none}
+}

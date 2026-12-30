@@ -1,0 +1,236 @@
+/* The label and action are always native. These ornaments can be mounted on a
+ * spare span or directly on the button when its only visible child is an SVG. */
+:is(span,button)[data-gate-mark] {
+  --gate-mark-size:24px;
+  --gate-tile:var(--gate-icon-socket);
+  --gate-stamp:var(--gate-glyph) center / 75% 75% no-repeat;
+  box-sizing:border-box;
+  display:inline-block;
+  vertical-align:middle;
+  flex:none;
+  inline-size:var(--gate-mark-size);
+  block-size:var(--gate-mark-size);
+  background:var(--gate-stamp),var(--gate-tile) center/contain no-repeat;
+  border:0;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
+}
+:is(span,button)[data-gate-mark] > :where(svg,img,span) {display:none}
+[data-gate-mark=branch] {--gate-glyph:var(--gate-metal-branch)}
+[data-gate-mark=copy] {--gate-glyph:var(--gate-metal-copy)}
+[data-gate-mark=compare] {--gate-glyph:var(--gate-metal-compare)}
+[data-gate-mark=done] {--gate-glyph:var(--gate-metal-done)}
+[data-gate-mark=wrap] {--gate-glyph:var(--gate-metal-wrap)}
+[data-gate-mark=play] {--gate-glyph:var(--gate-metal-play)}
+[data-gate-mark=push] {--gate-glyph:var(--gate-metal-push)}
+[data-gate-mark=pull] {--gate-glyph:var(--gate-metal-pull)}
+[data-gate-mark=commit] {--gate-glyph:var(--gate-icon-save)}
+:is(button,span)[data-gate-mark=commit] {--gate-stamp:var(--gate-glyph) center/contain no-repeat}
+:is(button,[role=button]):not(:disabled,[aria-disabled=true]):is(:hover,:focus-visible) :where([data-gate-mark]),
+button[data-gate-mark]:enabled:is(:hover,:focus-visible) {filter:brightness(1.24)}
+button[data-gate-mark][aria-pressed=true] {--gate-tile:var(--gate-icon-socket-lit)}
+:is(button:active,[data-pressed]) span[data-gate-mark],
+button[data-gate-mark]:is(:active,[data-pressed]) {
+  --gate-tile:var(--gate-icon-socket-press);
+  background-position:center calc(50% + 1px),center;
+}
+button[data-gate-mark=commit]:active,
+:is(button:active,[data-pressed]) [data-gate-mark=commit] {--gate-glyph:var(--gate-icon-save-press)}
+button[data-gate-mark]:focus-visible {outline:2px solid #f7d785;outline-offset:1px}
+
+[data-gate-mark=folder],[data-gate-mark=worktree] {--gate-glyph:var(--gate-etching-folder)}
+[data-gate-mark=editor] {--gate-glyph:var(--gate-etching-book)}
+:is([data-gate-mark=add-script],[data-gate-mark=script]) {--gate-glyph:var(--gate-etching-scroll)}
+[data-gate-machine=laptop] {--gate-glyph:var(--gate-etching-laptop)}
+[data-gate-machine=desktop] {--gate-glyph:var(--gate-etching-desktop)}
+span:is([data-gate-mark=folder],[data-gate-mark=worktree],[data-gate-mark=editor],[data-gate-mark=script],[data-gate-mark=add-script]),
+span[data-gate-machine]:is([data-gate-machine=laptop],[data-gate-machine=desktop]) {
+  position:relative;
+  --gate-mark-size:24px;
+  inline-size:var(--gate-mark-size);
+  block-size:var(--gate-mark-size);
+  display:inline-block;
+  flex:none;
+  background:var(--gate-glyph) center/contain no-repeat;
+  filter:drop-shadow(0 1px #ffe6ac65);
+}
+span:is([data-gate-machine=laptop],[data-gate-machine=desktop]) > svg {display:none}
+span[data-gate-mark]:is([data-gate-mark=editor],[data-gate-mark=script],[data-gate-mark=add-script]) {
+  filter:brightness(.48) contrast(1.18) drop-shadow(0 1px #ffdc9640);
+}
+span[data-gate-mark=worktree]::after,
+span[data-gate-mark=add-script]::after {
+  content:"";
+  position:absolute;
+  inset:auto -1px 1px auto;
+  width:11px;height:11px;
+  background:var(--gate-metal-plus) center/contain no-repeat;
+}
+span[data-gate-mark=worktree]::after {background-image:var(--gate-metal-branch);filter:brightness(.55)}
+.gate-arrow {
+  background:var(--gate-icon-down) center/contain no-repeat;
+  height:18px;width:19px;
+  flex:none;
+}
+.gate-arrow > * {visibility:hidden}
+:is(button:active,[data-popup-open]) .gate-arrow {background-image:var(--gate-icon-down-press)}
+.gate-sheet .gate-arrow {background-image:var(--gate-etching-down)}
+
+/* An inlay changes the artwork inside an existing control without sizing it. */
+[data-gate-inlay=microphone] {--gate-glyph:var(--gate-metal-microphone)}
+[data-gate-inlay=browser] {--gate-glyph:var(--gate-icon-compass)}
+[data-gate-inlay=skill] {--gate-glyph:var(--gate-icon-book)}
+[data-gate-inlay=terminal] {--gate-glyph:var(--gate-metal-terminal)}
+[data-gate-inlay=plus] {--gate-glyph:var(--gate-metal-plus)}
+[data-gate-inlay=link] {--gate-glyph:var(--gate-metal-link)}
+[data-gate-inlay=device] {--gate-glyph:var(--gate-metal-device)}
+[data-gate-inlay=send] {--gate-glyph:var(--gate-metal-send)}
+[data-gate-inlay=play] {--gate-glyph:var(--gate-metal-play)}
+[data-gate-inlay=done] {--gate-glyph:var(--gate-metal-done)}
+[data-gate-inlay=queue] {--gate-glyph:var(--gate-metal-queue)}
+[data-gate-inlay=steer] {--gate-glyph:var(--gate-metal-steer)}
+[data-gate-inlay=projects] {--gate-glyph:var(--gate-metal-projects)}
+[data-gate-inlay=usage] {--gate-glyph:var(--gate-metal-usage)}
+[data-gate-inlay=workflow] {--gate-glyph:var(--gate-metal-workflow)}
+[data-gate-inlay=request] {--gate-glyph:var(--gate-metal-request)}
+[data-gate-inlay=issue] {--gate-glyph:var(--gate-metal-issue)}
+[data-gate-inlay=copy] {--gate-glyph:var(--gate-metal-copy)}
+[data-gate-inlay=wrap] {--gate-glyph:var(--gate-metal-wrap)}
+[data-gate-inlay=pull] {--gate-glyph:var(--gate-metal-pull)}
+[data-gate-inlay=fork] {--gate-glyph:var(--gate-metal-fork)}
+[data-gate-inlay=reply] {--gate-glyph:var(--gate-metal-reply)}
+[data-gate-inlay=search] {--gate-glyph:var(--gate-metal-search)}
+:is(svg,span)[data-gate-inlay],:is(button,a)[data-gate-inlay] > svg {
+  background:var(--gate-glyph) center/contain no-repeat;
+}
+:is(svg,span)[data-gate-inlay] > *,:is(button,a)[data-gate-inlay] > svg > * {visibility:hidden}
+:is(button,a)[data-gate-inlay]:active > svg {translate:1px 1px}
+
+/* The sheet and the clipping edge move. The type and the floating anchor stay put. */
+.gate-tip {
+  --gate-roll-time:210ms;
+  box-sizing:border-box;
+  position:relative;
+  isolation:isolate;
+  color:var(--gate-ink-strong);
+  background:none;
+  border:0;
+  border-radius:0;
+  padding:0;
+  font:600 15px/1.22 var(--gate-book-face);
+  text-shadow:0 1px #ffdfaf70;
+  box-shadow:none;
+  min-inline-size:36px;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+.gate-tip-floating {
+  position:fixed;
+  pointer-events:none;
+  z-index:10000;
+  inline-size:max-content;
+  max-inline-size:min(32rem,calc(100vw - 12px));
+  inset:auto;
+}
+.gate-tip::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  margin-inline:auto;
+  box-sizing:border-box;
+  width:100%;
+  display:block;
+  border:0 solid transparent;
+  /* A single continuous field under the text even at fractional zoom. */
+  border-image:var(--gate-hint-0) 5 10 fill / 5px 10px / 0 stretch;
+  border-radius:0;
+  box-shadow:none;
+  filter:drop-shadow(0 2px 2px #070403ba);
+  z-index:-1;
+}
+.gate-tip > .gate-tip-content {
+  display:block;
+  position:relative;
+  box-sizing:border-box;
+  min-block-size:32px;
+  padding:7px 18px;
+}
+@keyframes gate-unroll {
+  from {width:20px}
+  to {width:100%}
+}
+@keyframes gate-rollers {
+  0%,50%,100% {border-image-source:var(--gate-hint-0)}
+  16%,66% {border-image-source:var(--gate-hint-1)}
+  33%,83% {border-image-source:var(--gate-hint-2)}
+}
+@keyframes gate-reveal {
+  from {clip-path:inset(0 50%)}
+  to {clip-path:inset(0)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gate-tip:not([data-instant],[data-gate-fast],[data-closed])::before {
+    animation:gate-unroll var(--gate-roll-time) steps(8,end) both,gate-rollers var(--gate-roll-time) step-end both;
+  }
+  .gate-tip:not([data-instant],[data-gate-fast],[data-closed]) > .gate-tip-content {
+    animation:gate-reveal var(--gate-roll-time) steps(8,end) both;
+  }
+  :focus-visible ~ .gate-tip:not([data-gate-fast])::before,
+  :focus-visible ~ .gate-tip:not([data-gate-fast]) > .gate-tip-content {animation:none}
+}
+
+/* Opt in per surface. Keep text selection and editing on the system I-beam. */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  .gate-pointers {
+    --gate-resting:var(--gate-pointer-hand);
+    --gate-held:var(--gate-pointer-hand-down);
+    cursor:var(--gate-resting),default;
+  }
+  .gate-pointers :is(button,summary,select,label[for],a[href],[data-gate-pointer],
+    [role=button],[role=tab],[role=link],[role=switch],[role=checkbox],[role=option],[role^=menuitem],
+    input:is([type=range],[type=radio],[type=checkbox])) {
+    cursor:var(--gate-resting),pointer;
+    &:active {cursor:var(--gate-held),pointer}
+  }
+  .gate-pointers :is([data-gate-pointer=door],a[href^="https://"],a[href^="http://"]) {
+    --gate-resting:var(--gate-pointer-door);
+    --gate-held:var(--gate-pointer-door-open);
+  }
+  .gate-pointers [data-gate-pointer=chest] {
+    --gate-resting:var(--gate-pointer-chest);
+    --gate-held:var(--gate-pointer-chest-open);
+  }
+  .gate-pointers [data-gate-pointer=unavailable] {
+    --gate-resting:var(--gate-pointer-unavailable);
+    --gate-held:var(--gate-pointer-unavailable);
+  }
+  .gate-pointers [data-gate-pointer=question] {--gate-resting:var(--gate-pointer-question)}
+  .gate-pointers [data-gate-pointer=grab] {
+    --gate-resting:var(--gate-pointer-grab);
+    --gate-held:var(--gate-pointer-held);
+  }
+  .gate-pointers :is(button:disabled,[aria-disabled=true],[data-disabled]) {
+    --gate-resting:var(--gate-pointer-unavailable);
+    --gate-held:var(--gate-pointer-unavailable);
+    cursor:var(--gate-resting),not-allowed;
+  }
+  .gate-pointers [data-gate-resize=columns] {cursor:var(--gate-resize-columns),col-resize!important}
+  .gate-pointers [data-gate-resize=rows] {cursor:var(--gate-resize-rows),row-resize!important}
+  .gate-pointers [data-gate-resize=nwse] {cursor:var(--gate-resize-nwse),nwse-resize!important}
+  .gate-pointers [data-gate-resize=nesw] {cursor:var(--gate-resize-nesw),nesw-resize!important}
+  .gate-pointers :is(textarea,input:not([type]),input:is([type=text],[type=search],[type=number],[type=url],[type=password],[type=email],[type=tel]),[contenteditable=true],pre,code) {cursor:text}
+}
+@media (forced-colors:active) {
+  .gate-tip {background:Canvas;color:CanvasText;border:1px solid}
+  .gate-tip::before {display:none}
+  .gate-tip > .gate-tip-content {animation:none!important}
+  [data-gate-mark] > svg,[data-gate-machine] > svg {display:inline!important;visibility:visible}
+}
+
+/* Ink is local to the writing surface. The signs remain present in both palettes. */
+:is(.gate-tip,.gate-sheet,.gate-scroll) {color-scheme:light}
+:is(.gate-tip,.gate-sheet,.gate-scroll) [data-gate-ink=plus] {color:var(--gate-ink-plus)}
+:is(.gate-tip,.gate-sheet,.gate-scroll) [data-gate-ink=minus] {color:var(--gate-ink-minus)}
+:is(.gate-tip,.gate-sheet,.gate-scroll) [data-gate-ink=muted] {color:var(--gate-ink-muted)}

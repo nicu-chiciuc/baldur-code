@@ -1,0 +1,172 @@
+/* T3 owns all nine actions, their order, available shortcuts and disabled hints.
+ * The same art is used in the empty panel and the compact add-surface menu. */
+[data-gate-launcher] {
+  container:surface-picker / inline-size;
+  background:var(--gate-bed);
+  color:var(--gate-ivory);
+  box-shadow:var(--gate-deep);
+  padding:16px clamp(6px,1vw,17px) max(16px,var(--workspace-topbar-height));
+  align-items:safe center;
+  justify-content:safe center;
+  scroll-padding-block:16px;
+}
+[data-gate-launcher] > div {
+  padding:14px 14px 18px;
+  max-inline-size:21.5rem;
+  border:0 solid;
+  border-image:var(--gate-border);
+  background:var(--gate-masonry);
+  box-shadow:var(--gate-edge),0 4px 12px #010402c0;
+}
+[data-gate-launcher] h3 {
+  margin:0 0 4px;
+  padding:8px 15px 11px;
+  border:0 solid;
+  border-image:var(--gate-plaque) 23 25 30 19 fill / 11px 18px 15px 13px / 0 stretch;
+  font:600 1.19rem/1.23 var(--gate-label-face);
+  font-variant:small-caps;
+  letter-spacing:.035em;
+  color:#ffdc92;
+  text-shadow:var(--gate-label-shadow);
+  text-wrap:balance;
+}
+[data-gate-launcher] h3 + div {
+  padding:6px;
+  gap:0;
+  background:var(--gate-bed);
+  border:0 solid;
+  border-image:var(--gate-hollow);
+  box-shadow:var(--gate-deep);
+}
+[data-gate-surface],[data-gate-surface-menu] {
+  font:500 1rem/1.25 var(--gate-book-face);
+  color:#f2e6c8;
+  text-shadow:var(--gate-label-shadow);
+  border-radius:0;
+  transition:none;
+  gap:.65rem;
+}
+[data-gate-surface] {
+  font-size:var(--gate-label-size);
+  min-height:2.35rem;
+  height:auto;
+  padding:.19rem .68rem;
+  background:transparent;
+}
+[data-gate-surface] > .truncate {
+  text-overflow:clip;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+[data-gate-surface] [data-slot=kbd] {
+  min-width:1.38rem;
+  height:1.38rem;
+  box-sizing:border-box;
+  border:0 solid;
+  border-image:var(--gate-slot-rim);
+  background:var(--gate-floor);
+  color:#f8da91;
+  text-shadow:var(--gate-label-shadow);
+  font:600 var(--gate-caption-size)/1 var(--gate-caption-face);
+  border-radius:0;
+}
+[data-gate-surface]:is(:enabled:hover,:enabled:focus-visible,[data-gate-highlight]) {
+  color:#ffe2a6;
+  background:linear-gradient(90deg,#483519,#49391d 42%,#2f291c);
+  box-shadow:inset 0 0 0 1px #a3834c,inset 0 0 8px #150f08;
+}
+[data-gate-surface]:enabled:active {
+  background:#261e11;
+  box-shadow:var(--gate-deep);
+}
+[data-gate-surface]:focus-visible,[data-gate-profile-chooser]:focus-visible {outline:2px solid #f4cf7e;outline-offset:-2px}
+[data-gate-launcher]:focus-visible > div {outline:1px solid #ac8c51;outline-offset:-7px}
+[data-gate-surface][aria-disabled=true],[data-gate-surface-menu]:is([aria-disabled=true],[data-disabled]) {
+  opacity:1;
+  color:#b6b7a9;
+}
+[data-gate-surface][aria-disabled=true] [data-slot=kbd] {
+  color:#bfc1b4;
+  background:#161d19;
+  border:1px solid #494f42;
+  box-shadow:var(--gate-deep);
+}
+[data-gate-profile-chooser] {
+  right:2.25rem;
+  width:1.48rem;
+  height:1.48rem;
+  border-radius:0;
+  background:var(--gate-icon-down) center / contain no-repeat;
+}
+[data-gate-profile-chooser] > svg {visibility:hidden}
+[data-gate-profile-chooser]:is(:active,[aria-expanded=true]) {background-image:var(--gate-icon-down-press)}
+[data-gate-profile-chooser]:hover {filter:brightness(1.3)}
+[data-gate-surface=B]:has(~ [data-gate-profile-chooser]) > .truncate {padding-inline-end:1.9rem}
+/* The shared command table supplies the same art to tabs, rows and launchers. */
+[data-gate-surface-art] {
+  inline-size:36px;
+  block-size:36px;
+  background:var(--gate-glyph) center / 78% 78% no-repeat,var(--gate-icon-socket) center/contain no-repeat;
+}
+[data-gate-surface-art]:is([data-gate-surface-art=B],[data-gate-surface-art=A],[data-gate-surface-art=S]) {
+  background:var(--gate-glyph) center / contain no-repeat;
+}
+[data-gate-surface-art] > svg,[data-gate-tab-art] > * {visibility:hidden}
+[data-gate-tab-art] {background:var(--gate-glyph) center/contain no-repeat}
+[data-gate-surface-menu] [data-gate-surface-art] {inline-size:1.45rem;block-size:1.45rem}
+[data-gate-surface][aria-disabled=true] [data-gate-surface-art],
+[data-gate-surface-menu][data-disabled] [data-gate-surface-art] {filter:grayscale(1) brightness(.86)}
+[data-gate-surface][data-gate-highlight] [data-gate-surface-art] {filter:brightness(1.22)}
+[data-gate-surface]:enabled:active [data-gate-surface-art] {translate:0 1px;filter:brightness(.88)}
+[data-gate-surface-menu] [data-slot=menu-shortcut] {color:inherit;font-size:.82rem}
+[data-sidebar=footer] button[data-gate-inlay=request] > svg {width:82%;height:82%;max-width:82%;max-height:82%}
+[data-right-panel-tabbar] [data-gate-inlay=plus] {
+  background:var(--gate-icon-socket) center/contain no-repeat;
+  border-radius:0;
+}
+[data-right-panel-tabbar] [data-gate-inlay=plus] > svg {width:76%;height:76%}
+[data-side-chat-pane] > div:first-child:has(> h2) {
+  background:var(--gate-floor);
+  border-color:#856e47;
+  box-shadow:var(--gate-mid);
+}
+[data-side-chat-pane] > div:first-child > h2 {
+  color:var(--gate-gold);
+  font:600 var(--gate-label-size)/1.15 var(--gate-label-face);
+  text-shadow:var(--gate-label-shadow);
+}
+[data-side-chat-pane] > div:first-child:has(> h2) button {
+  color:#efdcaf;
+  font:500 .94rem/1.2 var(--gate-book-face);
+  border-radius:0;
+}
+[data-side-chat-pane] > div:first-child:has(> h2) button:is(:disabled,[aria-disabled=true]) {
+  opacity:1;
+  color:#bab7a5;
+}
+@container surface-picker (width < 280px) {
+  [data-gate-launcher] > div {padding:10px}
+  [data-gate-surface] {gap:.4rem;padding-inline:.33rem;font-size:.94rem}
+  [data-gate-surface-art] {inline-size:1.5rem;block-size:1.5rem}
+  [data-gate-profile-chooser] {right:1.94rem}
+}
+@media(max-height:560px) {
+  [data-gate-launcher] {padding-block:6px}
+  [data-gate-surface] {min-height:2rem;padding-block:1px}
+}
+
+/* Use the same footprint for a tab's art and its hover-to-close target.
+   The tab label stays put on hover, focus and translated interfaces. */
+[data-right-panel-tabbar] [data-active-tab] > button:has(> .lucide-x),
+[data-right-panel-tabbar] [data-active-tab] > button:has(> .lucide-x) > span,
+[data-right-panel-tabbar] [data-active-tab] button svg.lucide:not(.lucide-x),
+[data-right-panel-tabbar] [data-gate-tab-art],
+[data-side-chat-pane] svg.lucide-messages-square {
+  width:var(--gate-tab-size);height:var(--gate-tab-size);flex-shrink:0;
+}
+[data-right-panel-tabbar] [data-active-tab] button svg.lucide-x {width:18px;height:18px}
+[data-side-chat-pane] > div:first-child:has(> h2) button:has(>svg.lucide) {
+  background:var(--gate-icon-socket) center/contain no-repeat;
+}
+[data-side-chat-pane] > div:first-child:has(> h2) button:enabled:hover {filter:brightness(1.25)}
+[data-side-chat-pane] > div:first-child:has(> h2) button:has(>svg.lucide):active {background-image:var(--gate-icon-socket-press)}

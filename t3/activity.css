@@ -1,0 +1,123 @@
+/* T3 owns disclosure state, virtualized heights and keyboard handling. */
+[data-gate-progress] {
+  position:relative;
+  border-bottom-color:#81633d;
+  box-shadow:0 1px 0 #010604;
+}
+[data-gate-progress=running] > div:first-child, [data-gate-progress] button {
+  color:var(--gate-gold);
+  font:500 1rem/1.5 var(--gate-book-face);
+  font-variant-numeric:tabular-nums;
+  text-shadow:var(--gate-label-shadow);
+  border-radius:0;
+}
+[data-gate-progress=running] > div:first-child::before, [data-gate-progress] button::before {
+  content:"";
+  width:17px;
+  height:17px;
+  align-self:center;
+  background:var(--gate-switch-off) center / contain no-repeat;
+  flex-shrink:0;
+}
+[data-gate-progress=running] > div:first-child::before,
+[data-gate-progress] button:is(:hover,[aria-expanded=true])::before {background-image:var(--gate-switch-on)}
+[data-gate-progress=running] > div:first-child {color:#ffde9e}
+[data-gate-progress] button:hover {color:#ffe2a7}
+[data-gate-progress] button[aria-expanded] svg {color:#cfb77a}
+[data-gate-work-line] {
+  border-radius:0;
+  --secondary-label:#dfd3b3;
+  --icon-muted:#c6a978;
+  --muted-foreground:var(--gate-pale);
+}
+[data-gate-work-line] svg.text-icon-muted {color:#cead73}
+[data-gate-work-line][role=button]:hover,
+button:hover > [data-gate-work-line] {
+  background:linear-gradient(90deg,#6e563c66,#61462d22,transparent);
+  color:var(--gate-gold);
+}
+[data-gate-work-line][aria-expanded=true] {
+  color:var(--gate-gold);--secondary-label:#f1cd87;
+}
+:is([data-gate-work-details=text],[data-gate-work-details=panel]) {
+  background:#0c1412;
+  box-shadow:inset 2px 1px 3px #030604,0 1px 1px #56492f;
+  border-inline-start:2px solid #967344;
+  padding:7px 11px;
+  margin-block:4px;
+  --muted-foreground:#d1c9ae;
+  --secondary-label:#e4daba;
+  text-shadow:none;
+}
+[data-gate-work-details=panel] .text-muted-foreground {color:#d1c9ae}
+[data-gate-work-details=text] :is(pre,code) {color:#ded8bf}
+[data-gate-work-details] ::-webkit-scrollbar {width:10px;height:10px}
+[data-gate-work-details] ::-webkit-scrollbar-thumb {background:#93713e;border-radius:1px}
+button[data-scroll-to-end] {
+  border-radius:0;
+  border:0 solid;
+  border-image:var(--gate-keycap);
+  box-shadow:0 2px 5px #030604;
+  background:var(--gate-floor);
+  padding:7px 14px;
+  height:auto;
+  font:600 .94rem/1 var(--gate-label-face);
+  color:#edcc8e;
+  text-shadow:var(--gate-label-shadow);
+}
+button[data-scroll-to-end]::before {background:none;backdrop-filter:none}
+button[data-scroll-to-end]:hover {filter:brightness(1.25)}
+button[data-scroll-to-end]:active {border-image:var(--gate-keycap-down)}
+[data-gate-thread][data-gate-status] .text-info-foreground {color:#f7cf78}
+[data-gate-thread][data-gate-status] .text-warning-foreground {color:#ffb68c}
+[data-gate-stop] {
+  background:linear-gradient(#a8291b38,#82231f70),var(--gate-icon-socket) center / contain no-repeat;
+  box-shadow:inset 0 0 0 1px #973d2d,0 1px 3px #090503;
+  border-radius:1px;
+  color:#ff9a7a;
+}
+[data-gate-stop] > * {filter:drop-shadow(1px 1px 1px #300a09)}
+[data-gate-stop]:enabled:hover {filter:brightness(1.26)}
+[data-gate-stop]:enabled:active {box-shadow:var(--gate-deep)}
+[data-composer-banner-surface]:has([data-composer-banner-layout=approval]),
+[data-v2-item-type=approval_request][role=group] {
+  background:var(--gate-floor);
+  border:0 solid;
+  border-image:var(--gate-thin);
+  padding:13px 15px;
+  border-radius:0;
+  color:var(--gate-ivory);
+  --warning:#edbf6d;
+}
+[data-v2-item-type=approval_request][role=group] > div:nth-child(2) {
+  background:var(--gate-bed);box-shadow:var(--gate-deep);border:none;border-radius:0;
+}
+[data-composer-banner-layout=approval] [data-slot=composer-banner-actions] button,
+[data-v2-item-type=approval_request] [data-slot=button] {
+  border-radius:1px;
+  text-shadow:var(--gate-label-shadow);
+  color:var(--gate-ivory);
+  background:var(--gate-floor);
+  border:0 solid;
+  border-image:var(--gate-keycap);
+  box-shadow:0 1px 2px #090704;
+}
+:is([data-composer-banner-layout=approval],[data-v2-item-type=approval_request]) [data-slot=button]:enabled:hover {filter:brightness(1.3)}
+:is([data-composer-banner-layout=approval],[data-v2-item-type=approval_request]) [data-slot=button]:active {border-image:var(--gate-keycap-down)}
+
+/* Cover the safety gap below the composer while a long result scrolls past it.
+   Keep T3's scrollbar, hit area, and top fade intact. */
+[data-chat-canvas]:has([data-chat-composer-stack]) [data-assistant-citation-viewport]::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:2;
+  inset:auto 12px 0 0;
+  height:calc(1.25rem + env(safe-area-inset-bottom));
+  background:linear-gradient(#0d1413,#0a110f);
+}
+@media(max-width:639px){
+  [data-chat-canvas]:has([data-chat-composer-stack]) [data-assistant-citation-viewport]::before {
+    height:calc(1rem + env(safe-area-inset-bottom))
+  }
+}

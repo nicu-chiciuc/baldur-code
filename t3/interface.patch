@@ -1,0 +1,1579 @@
+diff --git a/apps/web/src/browser/ScreenRotationIcon.tsx b/apps/web/src/browser/ScreenRotationIcon.tsx
+index 7bbc4dd9..2a6a8c52 100644
+--- a/apps/web/src/browser/ScreenRotationIcon.tsx
++++ b/apps/web/src/browser/ScreenRotationIcon.tsx
+@@ -1,6 +1,7 @@
+ export function ScreenRotationIcon() {
+   return (
+     <svg
++      data-gate-command="screen-rotation"
+       viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+diff --git a/apps/web/src/components/BranchToolbar.tsx b/apps/web/src/components/BranchToolbar.tsx
+index bb326051..ee577839 100644
+--- a/apps/web/src/components/BranchToolbar.tsx
++++ b/apps/web/src/components/BranchToolbar.tsx
+@@ -259,7 +259,16 @@ const RunContextSelector = memo(function RunContextSelector({
+   };
+   const workspaceIcon = (
+     <SharedTooltipTrigger
+-      render={<span className="inline-flex shrink-0" />}
++      variant={isPanel && !forceNewWorktree && workspacePath ? "path" : "default"}
++      render={
++        <span
++          className="inline-flex shrink-0"
++          data-gate-mark={
++            isPanel ? (WorkspaceIcon === FolderIcon ? "folder" : "worktree") : undefined
++          }
++          data-gate-pointer={isPanel ? (isLocked ? "question" : "chest") : undefined}
++        />
++      }
+       label={
+         isPanel
+           ? forceNewWorktree
+@@ -273,7 +282,14 @@ const RunContextSelector = memo(function RunContextSelector({
+   );
+   const environmentIcon = (
+     <SharedTooltipTrigger
+-      render={<span className="inline-flex shrink-0" />}
++      render={
++        <span
++          className="inline-flex shrink-0"
++          data-gate-machine={
++            isPanel && !autoEnvironmentLabel ? (activeEnvironment?.machine ?? "server") : undefined
++          }
++        />
++      }
+       label={autoEnvironmentLabel ?? activeEnvironment?.label ?? gt`Run on`}
+     >
+       {autoEnvironmentLabel ? (
+diff --git a/apps/web/src/components/BranchToolbarBranchSelector.tsx b/apps/web/src/components/BranchToolbarBranchSelector.tsx
+index 33bd24c7..476aa567 100644
+--- a/apps/web/src/components/BranchToolbarBranchSelector.tsx
++++ b/apps/web/src/components/BranchToolbarBranchSelector.tsx
+@@ -1,3 +1,4 @@
++import { GateMark } from "~/bg/Mark";
+ import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
+ import { contextMenuSourceOf } from "../contextMenuSource";
+ import { ComposerContextLabel } from "./ComposerContextLabel";
+@@ -990,12 +991,14 @@ export function BranchToolbarBranchSelector({
+             // NVDA browse mode re-reads a combobox when its attributes change, not when its text does.
+             aria-label={gt`Branch: ${{ branch: triggerLabel }}`}
+           >
+-            <GitBranchIcon
+-              className={cn(
+-                "size-3 shrink-0",
+-                displayMode === "panel" && THREAD_DETAILS_PANEL_ICON_CLASS,
+-              )}
+-            />
++            <GateMark name={displayMode === "panel" && "branch"}>
++              <GitBranchIcon
++                className={cn(
++                  "size-3 shrink-0",
++                  displayMode === "panel" && THREAD_DETAILS_PANEL_ICON_CLASS,
++                )}
++              />
++            </GateMark>
+             <ComposerContextLabel displayMode={displayMode}>
+               <MiddleTruncate
+                 value={triggerLabel}
+diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
+index 43b91ff6..0976cf8d 100644
+--- a/apps/web/src/components/ChatView.tsx
++++ b/apps/web/src/components/ChatView.tsx
+@@ -1,3 +1,4 @@
++import { DraftPortraits } from "~/bg/Portrait";
+ import { m } from "../i18n/messages";
+ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+ import { useGT, useMessages, plural, part as gtPart } from "gt-react";
+@@ -4260,6 +4261,7 @@ export default function ChatView(props: ChatViewProps) {
+                   {isDraftHeroState ? (
+                     <div className="absolute inset-x-0 bottom-full">
+                       <div
++                        data-gate-draft=""
+                         // The dictation level pill floats in the same spot, so the headline steps up for it.
+                         className="pb-4 group-has-data-[composer-shoulder-tab]/composer-stack:pb-0 group-has-data-[chat-composer-dictation-pill]/composer-stack:pb-14"
+                         style={
+@@ -4268,6 +4270,13 @@ export default function ChatView(props: ChatViewProps) {
+                             : undefined
+                         }
+                       >
++                        {!hasTimelineTopBanner && (
++                          <DraftPortraits
++                            current={pendingHandoffSelection}
++                            multiple={multipleModelSelections}
++                            providers={providerInstanceEntries}
++                          />
++                        )}
+                         <DraftHeroHeadline
+                           draftId={draftId}
+                           activeProjectRef={activeProjectRef}
+diff --git a/apps/web/src/components/DiffPanelShell.tsx b/apps/web/src/components/DiffPanelShell.tsx
+index effdb04b..4e55a69c 100644
+--- a/apps/web/src/components/DiffPanelShell.tsx
++++ b/apps/web/src/components/DiffPanelShell.tsx
+@@ -27,6 +27,7 @@ export function DiffPanelShell(props: {
+ 
+   return (
+     <div
++      data-gate-diff={props.mode}
+       className={cn(
+         "flex h-full min-w-0 flex-col bg-background",
+         props.mode === "inline"
+diff --git a/apps/web/src/components/GitActionsControl.tsx b/apps/web/src/components/GitActionsControl.tsx
+index db86f20b..e1d4c894 100644
+--- a/apps/web/src/components/GitActionsControl.tsx
++++ b/apps/web/src/components/GitActionsControl.tsx
+@@ -1,3 +1,4 @@
++import { GateMark } from "~/bg/Mark";
+ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+ import { sourceControlInstallHintText } from "@t3tools/client-runtime/contract-labels";
+ import { msg, T, useGT, useMessages, Var, select } from "gt-react";
+@@ -307,21 +308,48 @@ function GitQuickActionIcon({
+   SourceControlIcon: ReturnType<typeof getSourceControlPresentation>["Icon"];
+ }) {
+   const messages = useMessages();
+-  if (quickAction.kind === "open_publish") return <CloudUploadIcon className={className} />;
+-  if (quickAction.kind === "run_pull") return <CloudDownloadIcon className={className} />;
++  if (quickAction.kind === "open_publish")
++    return (
++      <GateMark name="push">
++        <CloudUploadIcon className={className} />
++      </GateMark>
++    );
++  if (quickAction.kind === "run_pull")
++    return (
++      <GateMark name="pull">
++        <CloudDownloadIcon className={className} />
++      </GateMark>
++    );
+   if (quickAction.kind === "run_action") {
+-    if (quickAction.action === "commit") return <GitCommitIcon className={className} />;
++    if (quickAction.action === "commit")
++      return (
++        <GateMark name="commit">
++          <GitCommitIcon className={className} />
++        </GateMark>
++      );
+     if (quickAction.action === "push" || quickAction.action === "commit_push") {
+-      return <CloudUploadIcon className={className} />;
++      return (
++        <GateMark name="push">
++          <CloudUploadIcon className={className} />
++        </GateMark>
++      );
+     }
+     return <SourceControlIcon className={className} />;
+   }
+   // show_hint carries no action, so match the label resolveQuickAction gave it.
+   if (quickAction.label === messages(msg({ context: "verb, git action" })`Commit`)) {
+-    return <GitCommitIcon className={className} />;
++    return (
++      <GateMark name="commit">
++        <GitCommitIcon className={className} />
++      </GateMark>
++    );
+   }
+   if (quickAction.label === messages(msg({ context: "verb, git action" })`Push`)) {
+-    return <CloudUploadIcon className={className} />;
++    return (
++      <GateMark name="push">
++        <CloudUploadIcon className={className} />
++      </GateMark>
++    );
+   }
+   return <InfoIcon className={className} />;
+ }
+@@ -1101,6 +1129,10 @@ function CheckoutGitActionsControl({
+   );
+   const changesTotals = resolvedChangesTotals ?? { insertions: 0, deletions: 0 };
+   const changesBreakdown = resolvedChangesTotals?.breakdown ?? null;
++  const hasBreakdown =
++    changesBreakdown !== null && (changesTotals.insertions > 0 || changesTotals.deletions > 0);
++  const changesBaseText = useRef<HTMLSpanElement>(null);
++  const [showFullBase, setShowFullBase] = useState(false);
+   const changesBaseLabel = resolvedChangesTotals
+     ? resolvedChangesTotals.baseRef === null
+       ? gt`Uncommitted`
+@@ -1765,7 +1797,13 @@ function CheckoutGitActionsControl({
+       )}
+ 
+       {showChanges && isRepo && !quietEmptyDraft ? (
+-        <Tooltip>
++        <Tooltip
++          onOpenChange={(open) => {
++            if (!open) return;
++            const base = changesBaseText.current;
++            setShowFullBase(Boolean(base && base.scrollWidth > base.clientWidth));
++          }}
++        >
+           <TooltipTrigger
+             render={
+               <ThreadDetailsControl
+@@ -1778,15 +1816,22 @@ function CheckoutGitActionsControl({
+               />
+             }
+           >
+-            <FileDiffIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} aria-hidden />
++            <GateMark name="compare">
++              <FileDiffIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} aria-hidden />
++            </GateMark>
+             <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+               <span className="shrink-0">
+                 <T>Changes</T>
+               </span>
+               {changesBaseLabel ? (
+                 <SharedTooltipTrigger
++                  disabled={hasBreakdown}
+                   render={
+-                    <span className="pointer-events-auto min-w-0 truncate font-normal text-muted-foreground" />
++                    <span
++                      ref={changesBaseText}
++                      data-gate-base=""
++                      className="pointer-events-auto min-w-0 truncate font-normal text-muted-foreground"
++                    />
+                   }
+                   label={changesBaseLabel}
+                   className="max-w-96 break-words"
+@@ -1822,9 +1867,17 @@ function CheckoutGitActionsControl({
+               </span>
+             </span>
+           </TooltipTrigger>
+-          {changesBreakdown && (changesTotals.insertions > 0 || changesTotals.deletions > 0) ? (
+-            // Base UI fixes the popup width on open; remeasure when the breakdown changes.
+-            <TooltipPopup key={JSON.stringify(changesBreakdown)} side="bottom">
++          {hasBreakdown ? (
++            // One scroll per row. Preserve the full reference if the row cuts it short.
++            <TooltipPopup
++              key={JSON.stringify([changesBreakdown, showFullBase && changesBaseLabel])}
++              side="bottom"
++            >
++              {showFullBase && changesBaseLabel ? (
++                <div className="mb-1 wrap-anywhere" data-gate-full-base="">
++                  {changesBaseLabel}
++                </div>
++              ) : null}
+               <ChangeBreakdownGrid
+                 breakdown={changesBreakdown}
+                 total={{ additions: changesTotals.insertions, deletions: changesTotals.deletions }}
+diff --git a/apps/web/src/components/ProjectFavicon.tsx b/apps/web/src/components/ProjectFavicon.tsx
+index 519171a1..98855f7d 100644
+--- a/apps/web/src/components/ProjectFavicon.tsx
++++ b/apps/web/src/components/ProjectFavicon.tsx
+@@ -79,7 +79,7 @@ function renderExplicitProjectIcon(
+       className,
+     );
+     return (
+-      <span aria-hidden="true" className={iconClassName}>
++      <span data-gate-project-art="" aria-hidden="true" className={iconClassName}>
+         <Suspense fallback={<DynamicProjectIconFallback />}>
+           <LucideProjectIcon
+             name={project.projectIcon.name}
+diff --git a/apps/web/src/components/ProjectScriptsControl.tsx b/apps/web/src/components/ProjectScriptsControl.tsx
+index df6d8055..106d7a14 100644
+--- a/apps/web/src/components/ProjectScriptsControl.tsx
++++ b/apps/web/src/components/ProjectScriptsControl.tsx
+@@ -1,3 +1,4 @@
++import { GateMark } from "~/bg/Mark";
+ import { m } from "../i18n/messages";
+ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+ import { ThreadDetailsControl } from "./chat/ThreadDetailsControl";
+@@ -350,10 +351,12 @@ export default function ProjectScriptsControl({
+                 : gt`Pair this client again with permission to run terminal commands.`
+             }
+           >
+-            <ScriptIcon
+-              icon={primaryScript.icon}
+-              {...(isPanel ? { className: THREAD_DETAILS_PANEL_ICON_CLASS } : {})}
+-            />
++            <GateMark name={isPanel && "script"}>
++              <ScriptIcon
++                icon={primaryScript.icon}
++                {...(isPanel ? { className: THREAD_DETAILS_PANEL_ICON_CLASS } : {})}
++              />
++            </GateMark>
+             <span
+               className={cn(
+                 "sr-only @3xl/header-actions:not-sr-only @3xl/header-actions:ml-0.5",
+@@ -422,7 +425,9 @@ export default function ProjectScriptsControl({
+               aria-label={gt`Project actions`}
+               onClick={() => openActionsMenu({ scripts: false, imports: true })}
+             >
+-              <WrenchIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} />
++              <GateMark name="script">
++                <WrenchIcon className={THREAD_DETAILS_PANEL_ICON_CLASS} />
++              </GateMark>
+               <span className={cn("min-w-0 truncate", THREAD_DETAILS_PANEL_LABEL_CLASS)}>
+                 <T context="project actions menu">Actions</T>
+               </span>
+@@ -484,7 +489,9 @@ export default function ProjectScriptsControl({
+           }
+           label={isPanel ? gt`Add project script` : gt`Add action`}
+         >
+-          <PlusIcon className="size-3.5" />
++          <GateMark name={isPanel && "add-script"}>
++            <PlusIcon className="size-3.5" />
++          </GateMark>
+           <span
+             className={cn(
+               "sr-only @3xl/header-actions:not-sr-only @3xl/header-actions:ml-0.5",
+diff --git a/apps/web/src/components/RightPanelTabs.tsx b/apps/web/src/components/RightPanelTabs.tsx
+index 744e97ac..764d6c71 100644
+--- a/apps/web/src/components/RightPanelTabs.tsx
++++ b/apps/web/src/components/RightPanelTabs.tsx
+@@ -132,6 +132,7 @@ import { PierreEntryIcon } from "./chat/PierreEntryIcon";
+ import { resolvePullRequestState } from "./pullRequest/pullRequestPresentation";
+ import { resolvePullRequestReferenceHost } from "./pullRequest/pullRequestDetail.logic";
+ import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
++import { fitIllustratedTab } from "~/bg/tabStrip";
+ import { observeResize } from "~/lib/observeResize";
+ import { isElementOfAnyWindow, useOwnerWindow } from "~/lib/ownerWindow";
+ import { surfaceShortcutKey } from "~/lib/surfaceShortcutKey";
+@@ -362,6 +363,7 @@ function SurfaceMenuItem(props: {
+       onClick={props.onClick}
+       disabled={!props.available}
+       aria-keyshortcuts={props.shortcut}
++      data-gate-surface-menu={props.shortcut}
+     >
+       {props.children}
+       <MenuShortcut>{props.shortcut}</MenuShortcut>
+@@ -548,7 +550,7 @@ function RightPanelEmptyState(props: {
+   const actionIcon = (action: SurfaceAction, iconClassName = "size-4") => {
+     const Icon = action.icon;
+     return (
+-      <span className="relative inline-flex shrink-0">
++      <span className="relative inline-flex shrink-0" data-gate-surface-art={action.shortcut}>
+         <Icon className={iconClassName} />
+       </span>
+     );
+@@ -560,6 +562,7 @@ function RightPanelEmptyState(props: {
+       tabIndex={0}
+       onKeyDown={handleKeyDown}
+       aria-label={gt`Open a surface`}
++      data-gate-launcher=""
+       data-surface-launcher-keys={
+         props.open ? availableActions.map((action) => action.shortcut).join("") : undefined
+       }
+@@ -590,6 +593,8 @@ function RightPanelEmptyState(props: {
+                   onPointerEnter={"onPreload" in action ? action.onPreload : undefined}
+                   onFocus={"onPreload" in action ? action.onPreload : undefined}
+                   onClick={action.onClick}
++                  data-gate-surface={action.shortcut}
++                  data-gate-highlight={isHighlighted(action) || undefined}
+                   className={cn(
+                     "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-(--control-radius) px-2.5 text-left text-sm transition-colors group-hover:bg-accent/60",
+                     isHighlighted(action) &&
+@@ -612,6 +617,7 @@ function RightPanelEmptyState(props: {
+                     <MenuTrigger
+                       render={
+                         <Button
++                          data-gate-profile-chooser=""
+                           aria-label={gt`Open browser in a profile`}
+                           className="absolute top-1/2 right-8 -translate-y-1/2"
+                           size="icon-xs"
+@@ -642,6 +648,7 @@ function RightPanelEmptyState(props: {
+                   <div
+                     tabIndex={0}
+                     aria-disabled="true"
++                    data-gate-surface={action.shortcut}
+                     className="flex h-8 w-full cursor-default items-center gap-2.5 rounded-(--control-radius) px-2.5 text-left text-sm opacity-50"
+                   >
+                     {actionIcon(action, "size-4")}
+@@ -847,7 +854,10 @@ function SideChatTabIcon(props: { environmentId: EnvironmentId | null; threadId:
+   const Icon = shell !== null && shell.lineage.sideChat !== true ? Bot : MessagesSquare;
+   return (
+     <>
+-      <Icon className="size-3 shrink-0" />
++      <Icon
++        className="size-3 shrink-0"
++        data-gate-tab-art={Icon === Bot ? "A" : "S"}
++      />
+       {state === null ? null : (
+         <span
+           className={cn(
+@@ -1700,7 +1710,10 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
+     const content = viewport.firstElementChild;
+     const stopObserving = observeResize(
+       content ? [strip, viewport, content] : [strip, viewport],
+-      update,
++      () => {
++        update();
++        fitIllustratedTab(viewport);
++      },
+     );
+     viewport.addEventListener("scroll", update, { passive: true });
+     viewport.addEventListener("wheel", handleWheel, { passive: false });
+@@ -1841,6 +1854,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
+                         render={
+                           <Button
+                             aria-label={gt`Add panel surface`}
++                            data-gate-inlay="plus"
+                             className="shrink-0"
+                             size="icon-xs"
+                             variant="ghost-muted"
+@@ -1872,6 +1886,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
+                             <MenuSubTrigger
+                               className="[&>svg:last-child]:ms-0"
+                               aria-keyshortcuts={action.shortcut}
++                              data-gate-surface-menu={action.shortcut}
+                               onClick={(event) => {
+                                 const pointerType =
+                                   "pointerType" in event.nativeEvent &&
+@@ -1884,7 +1899,9 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
+                                 action.onClick();
+                               }}
+                             >
+-                              <Icon />
++                              <span data-gate-surface-art={action.shortcut} className="inline-flex shrink-0">
++                                <Icon className="size-4" />
++                              </span>
+                               {messages(action.label)}
+                               <MenuShortcut>{action.shortcut}</MenuShortcut>
+                             </MenuSubTrigger>
+@@ -1910,7 +1927,9 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
+                           {...("onPreload" in action ? { onPreload: action.onPreload } : {})}
+                           onClick={action.onClick}
+                         >
+-                          <Icon />
++                          <span data-gate-surface-art={action.shortcut} className="inline-flex shrink-0">
++                            <Icon className="size-4" />
++                          </span>
+                           {messages(action.label)}
+                         </SurfaceMenuItem>
+                       );
+diff --git a/apps/web/src/components/ThreadTerminalDrawer.tsx b/apps/web/src/components/ThreadTerminalDrawer.tsx
+index 5ead2018..656700bf 100644
+--- a/apps/web/src/components/ThreadTerminalDrawer.tsx
++++ b/apps/web/src/components/ThreadTerminalDrawer.tsx
+@@ -2053,7 +2053,7 @@ export default function ThreadTerminalDrawer({
+       {resizeHandle}
+ 
+       {!hasTerminalSidebar && (
+-        <div className="pointer-events-none absolute right-2 top-2 z-20">
++        <div data-gate-terminal-tools="" className="pointer-events-none absolute right-2 top-2 z-20">
+           <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">
+             <TerminalActionButton
+               disabled={!canOperateTerminal}
+diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
+index 40a4e252..4dd18aac 100644
+--- a/apps/web/src/components/chat/ChatComposer.tsx
++++ b/apps/web/src/components/chat/ChatComposer.tsx
+@@ -4636,6 +4636,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+                       <PlayIcon className="size-4 fill-current" aria-hidden="true" />
+                     ) : (
+                       <svg
++                        data-gate-inlay="send"
+                         width="16"
+                         height="16"
+                         viewBox="0 0 16 16"
+diff --git a/apps/web/src/components/chat/ComposerAttachmentStrip.tsx b/apps/web/src/components/chat/ComposerAttachmentStrip.tsx
+index ae6f6251..8838e055 100644
+--- a/apps/web/src/components/chat/ComposerAttachmentStrip.tsx
++++ b/apps/web/src/components/chat/ComposerAttachmentStrip.tsx
+@@ -790,6 +790,7 @@ export function ComposerAttachButton({
+             size="icon-sm"
+             onPointerDown={(event) => event.preventDefault()}
+             onClick={onOpenPicker}
++            data-gate-icon="pack"
+             aria-label={gt`Attach files`}
+           />
+         }
+@@ -813,6 +814,7 @@ export function ComposerAttachButton({
+                 type="button"
+                 variant="ghost"
+                 size="icon-sm"
++                data-gate-icon="pack"
+                 aria-label={gt`Attach files or a folder`}
+               />
+             }
+diff --git a/apps/web/src/components/chat/ComposerPrimaryActions.tsx b/apps/web/src/components/chat/ComposerPrimaryActions.tsx
+index fe9f81e6..3a52be8b 100644
+--- a/apps/web/src/components/chat/ComposerPrimaryActions.tsx
++++ b/apps/web/src/components/chat/ComposerPrimaryActions.tsx
+@@ -170,6 +170,7 @@ function StopGenerationButton({
+             insidePendingAction ? "size-8 sm:size-7" : "size-8 sm:h-8 sm:w-8",
+           )}
+           onPointerDown={preserveComposerFocusOnPointerDown ? preventPointerFocus : undefined}
++          data-gate-stop={stopPhase ?? "ready"}
+           disabled={!canOperateThread || isStopDisabled}
+           onClick={() => {
+             if (!canOperateThread || isStopDisabled) return;
+@@ -475,6 +476,7 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
+         isEnvironmentUnavailable ||
+         (!hasSendableContent && !showResume)
+       }
++      data-gate-send=""
+       aria-label={submitStatus ?? submitLabel}
+       aria-busy={isBusyOrHeld || undefined}
+     >
+@@ -486,15 +488,22 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
+       {isBusyOrHeld ? (
+         <Spinner size="sm" aria-hidden="true" />
+       ) : showResume ? (
+-        <PlayIcon className="size-4 fill-current" aria-hidden="true" />
++        <PlayIcon data-gate-inlay="play" className="size-4 fill-current" aria-hidden="true" />
+       ) : isEditingQueuedMessage ? (
+-        <CheckIcon className="size-4" aria-hidden="true" />
++        <CheckIcon data-gate-inlay="done" className="size-4" aria-hidden="true" />
+       ) : isRunning && isQueuing ? (
+-        <ListPlusIcon className="size-4" aria-hidden="true" />
++        <ListPlusIcon data-gate-inlay="queue" className="size-4" aria-hidden="true" />
+       ) : isRunning ? (
+-        <CornerUpRightIcon className="size-4" aria-hidden="true" />
++        <CornerUpRightIcon data-gate-inlay="steer" className="size-4" aria-hidden="true" />
+       ) : (
+-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
++        <svg
++          data-gate-inlay="send"
++          width="14"
++          height="14"
++          viewBox="0 0 14 14"
++          fill="none"
++          aria-hidden="true"
++        >
+           <path
+             d="M7 11.5V2.5M7 2.5L3 6.5M7 2.5L11 6.5"
+             stroke="currentColor"
+diff --git a/apps/web/src/components/chat/ComposerSpeechButton.tsx b/apps/web/src/components/chat/ComposerSpeechButton.tsx
+index 1fd1bb35..7f5c484c 100644
+--- a/apps/web/src/components/chat/ComposerSpeechButton.tsx
++++ b/apps/web/src/components/chat/ComposerSpeechButton.tsx
+@@ -135,6 +135,8 @@ function ComposerSpeechButton(props: SpeechControlsProps) {
+           size={props.size === "compact" ? "icon-xs" : "icon-sm"}
+           variant="ghost"
+           aria-label={label}
++          data-gate-speech={recording ? "recording" : idle ? "idle" : "pending"}
++          data-gate-inlay={idle ? "microphone" : undefined}
+           aria-busy={!idle && !recording ? true : undefined}
+           aria-disabled={!idle && !recording ? true : undefined}
+           disabled={idle && props.disabled}
+diff --git a/apps/web/src/components/chat/MarkdownCodeBlock.tsx b/apps/web/src/components/chat/MarkdownCodeBlock.tsx
+index 032d7153..5b94cead 100644
+--- a/apps/web/src/components/chat/MarkdownCodeBlock.tsx
++++ b/apps/web/src/components/chat/MarkdownCodeBlock.tsx
+@@ -1,4 +1,5 @@
+-import { useGT } from "gt-react";
++import { useGT, useMessages } from "gt-react";
++import { codeLanguageLabel } from "~/composer-code-languages";
+ import { PlayIcon, WrapTextIcon, CheckIcon, CopyIcon } from "lucide-react";
+ import { toHtml } from "hast-util-to-html";
+ import React, { use, useEffect, useState, type ReactNode } from "react";
+@@ -102,6 +103,7 @@ function MarkdownCodeBlockTitleContent({
+   theme: "light" | "dark";
+ }) {
+   const gt = useGT();
++  const messages = useMessages();
+   if (fenceTitle) {
+     return (
+       <>
+@@ -113,14 +115,15 @@ function MarkdownCodeBlockTitleContent({
+ 
+   const fileName = syntheticFileNameForLanguageId(language);
+   if (!hasSpecificPierreIconForFileName(fileName)) {
+-    return <span className="truncate">{language}</span>;
++    return <span className="truncate">{codeLanguageLabel(language, messages)}</span>;
+   }
+   return (
+     <SharedTooltipTrigger
+-      label={language}
++      label={codeLanguageLabel(language, messages)}
+       render={
+         <span
+-          className="inline-flex shrink-0 rounded-sm"
++          data-gate-language={codeLanguageLabel(language, messages)}
++          className="inline-flex min-w-0 items-center gap-2 rounded-sm"
+           aria-label={gt`Language: ${{ language }}`}
+         />
+       }
+@@ -193,6 +196,7 @@ export function MarkdownCodeBlock({
+           type="button"
+           variant="ghost-muted"
+           size="icon-xs"
++          data-gate-mark={copied ? "done" : "copy"}
+           onClick={handleCopy}
+           aria-label={copyLabel}
+         />
+@@ -235,6 +239,7 @@ export function MarkdownCodeBlock({
+                   type="button"
+                   variant={wrapped ? "secondary" : "ghost-muted"}
+                   size="icon-xs"
++                  data-gate-mark="wrap"
+                   aria-pressed={wrapped}
+                   onClick={() => setWrapOverride(!wrapped)}
+                   aria-label={wrapLabel}
+@@ -252,6 +257,7 @@ export function MarkdownCodeBlock({
+                   type="button"
+                   variant="ghost-muted"
+                   size="icon-xs"
++                  data-gate-mark="play"
+                   onClick={() => onRunShellCommand(command)}
+                   aria-label={gt`Run in terminal`}
+                 />
+diff --git a/apps/web/src/components/chat/MessageCopyButton.tsx b/apps/web/src/components/chat/MessageCopyButton.tsx
+index dfecca3b..8e501c09 100644
+--- a/apps/web/src/components/chat/MessageCopyButton.tsx
++++ b/apps/web/src/components/chat/MessageCopyButton.tsx
+@@ -41,6 +41,7 @@ export const MessageCopyButton = memo(function MessageCopyButton({
+         <Button
+           aria-label={label}
+           disabled={isCopied}
++          data-gate-inlay={isCopied ? "done" : Icon === CopyIcon ? "copy" : undefined}
+           onClick={() => copyToClipboard(text)}
+           ref={ref}
+           type="button"
+diff --git a/apps/web/src/components/chat/MessagesTimeline.tsx b/apps/web/src/components/chat/MessagesTimeline.tsx
+index d883b2bb..2c360755 100644
+--- a/apps/web/src/components/chat/MessagesTimeline.tsx
++++ b/apps/web/src/components/chat/MessagesTimeline.tsx
+@@ -1688,6 +1688,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
+         {activityAnnouncer}
+         <div
+           className="relative flex h-full min-h-0 items-center justify-center ps-(--chat-lane-inset-start) pe-(--chat-lane-inset-end)"
++          data-gate-empty-thread=""
+           data-timeline-loading={hideEmptyPlaceholder ? "true" : undefined}
+           style={{ paddingBottom: hideEmptyPlaceholder ? undefined : emptyPlaceholderInset }}
+         >
+@@ -1698,7 +1699,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
+             </div>
+           )}
+           {hideEmptyPlaceholder ? null : (
+-            <Empty size="compact">
++            <Empty size="compact" className="gate-illustrated-scroll">
+               <EmptyMedia variant="icon">
+                 <MessageSquareIcon />
+               </EmptyMedia>
+@@ -2210,7 +2211,7 @@ function TurnFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "turn-
+   );
+ 
+   return (
+-    <div className="group/timeline-row border-b border-border/60 pb-2 pe-0.5 pt-1">
++    <div data-gate-progress="complete" className="group/timeline-row border-b border-border/60 pb-2 pe-0.5 pt-1">
+       <div className="relative flex items-center gap-1">
+         <button
+           type="button"
+diff --git a/apps/web/src/components/chat/ModelListRow.tsx b/apps/web/src/components/chat/ModelListRow.tsx
+index acb4b886..aca791b9 100644
+--- a/apps/web/src/components/chat/ModelListRow.tsx
++++ b/apps/web/src/components/chat/ModelListRow.tsx
+@@ -1,3 +1,4 @@
++import { ModelPortrait } from "~/bg/Portrait";
+ import { type ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts";
+ import { T, useGT } from "gt-react";
+ import { memo } from "react";
+@@ -44,6 +45,7 @@ export const ModelListRow = memo(function ModelListRow(props: {
+ 
+   const row = (
+     <ComboboxItem
++      data-gate-model={props.isSelected ? "selected" : "option"}
+       hideIndicator
+       selectedFill={false}
+       index={props.index}
+@@ -56,18 +58,20 @@ export const ModelListRow = memo(function ModelListRow(props: {
+       )}
+     >
+       {/* One row shape in every tab: the logo names the provider, so Favorites needs no second line. */}
+-      <ProviderInstanceIcon
+-        driverKind={props.driverKind}
+-        displayName={props.providerDisplayName}
+-        accentColor={props.providerAccentColor}
+-        acpRegistryAgentId={props.acpRegistryAgentId}
+-        acpRegistryIconUrl={props.acpRegistryIconUrl}
+-        showBadge={props.showInstanceBadge}
+-        className="size-4"
+-        iconClassName="size-4"
+-        indicatorBackground="var(--popover)"
+-        badgeClassName="right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs"
+-      />
++      <ModelPortrait model={props.slug} provider={props.driverKind} badge={props.showInstanceBadge}>
++        <ProviderInstanceIcon
++          driverKind={props.driverKind}
++          displayName={props.providerDisplayName}
++          accentColor={props.providerAccentColor}
++          acpRegistryAgentId={props.acpRegistryAgentId}
++          acpRegistryIconUrl={props.acpRegistryIconUrl}
++          showBadge={props.showInstanceBadge}
++          className="size-4"
++          iconClassName="size-4"
++          indicatorBackground="var(--popover)"
++          badgeClassName="right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs"
++        />
++      </ModelPortrait>
+       <div className="flex min-w-0 flex-1 items-center gap-2 text-left">
+         <div
+           className="min-w-0 truncate text-sm font-normal leading-snug"
+diff --git a/apps/web/src/components/chat/OpenInPicker.tsx b/apps/web/src/components/chat/OpenInPicker.tsx
+index ad8f0033..5f3aea39 100644
+--- a/apps/web/src/components/chat/OpenInPicker.tsx
++++ b/apps/web/src/components/chat/OpenInPicker.tsx
+@@ -1,3 +1,4 @@
++import { GateMark } from "~/bg/Mark";
+ import { ThreadDetailsControl } from "./ThreadDetailsControl";
+ import {
+   AuthOrchestrationOperateScope,
+@@ -260,6 +261,8 @@ export const OpenInPicker = memo(function OpenInPicker({
+   const primaryControl = (
+     <ThreadDetailsControl
+       aria-label={primaryControlLabel}
++      data-gate-pointer={isPanel || compact ? "door" : undefined}
++      data-gate-file-editor={compact ? "" : undefined}
+       // Tooltip replaces the button data-slot, so toolbar theming needs a separate hook.
+       data-toolbar-control=""
+       size={isPanel ? "sm" : "xs"}
+@@ -278,20 +281,22 @@ export const OpenInPicker = memo(function OpenInPicker({
+         });
+       }}
+     >
+-      {primaryOption?.Icon ? (
+-        <primaryOption.Icon
+-          aria-hidden="true"
+-          className={cn(
+-            isPanel ? THREAD_DETAILS_PANEL_ICON_CLASS : "size-3.5",
+-            getOpenInIconClass(primaryOption.kind),
+-          )}
+-        />
+-      ) : (
+-        <SquareArrowOutUpRightIcon
+-          aria-hidden="true"
+-          className={isPanel ? THREAD_DETAILS_PANEL_ICON_CLASS : "size-3.5"}
+-        />
+-      )}
++      <GateMark name={isPanel && "editor"}>
++        {primaryOption?.Icon ? (
++          <primaryOption.Icon
++            aria-hidden="true"
++            className={cn(
++              isPanel ? THREAD_DETAILS_PANEL_ICON_CLASS : "size-3.5",
++              getOpenInIconClass(primaryOption.kind),
++            )}
++          />
++        ) : (
++          <SquareArrowOutUpRightIcon
++            aria-hidden="true"
++            className={isPanel ? THREAD_DETAILS_PANEL_ICON_CLASS : "size-3.5"}
++          />
++        )}
++      </GateMark>
+       <span
+         className={cn(
+           compact
+diff --git a/apps/web/src/components/chat/PanelLayoutControls.tsx b/apps/web/src/components/chat/PanelLayoutControls.tsx
+index 75c51d6a..727f8c89 100644
+--- a/apps/web/src/components/chat/PanelLayoutControls.tsx
++++ b/apps/web/src/components/chat/PanelLayoutControls.tsx
+@@ -1,5 +1,5 @@
+ import {
+-  PanelBottomIcon,
++  SquareTerminalIcon,
+   PanelRightIcon,
+   SquareMenuIcon,
+   Maximize2Icon,
+@@ -69,6 +69,7 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
+       className="relative shrink-0 [-webkit-app-region:no-drag]"
+       pressed={threadPanelOpen}
+       onPressedChange={threadPanelPresentation === "popover" ? undefined : onToggleThreadPanel}
++      data-gate-icon="scroll"
+       aria-label={gt`Toggle thread details panel`}
+       variant="ghost"
+       size="sm"
+@@ -118,12 +119,14 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
+             onPointerEnter={terminalAvailable ? preloadThreadTerminalDrawer : undefined}
+             onFocus={terminalAvailable ? preloadThreadTerminalDrawer : undefined}
+             onPressedChange={onToggleTerminal}
++            data-gate-icon="socket"
++            data-gate-inlay="terminal"
+             aria-label={gt`Toggle terminal drawer`}
+             variant="ghost"
+             size="sm"
+             disabled={!terminalAvailable}
+           >
+-            <PanelBottomIcon className="size-4" />
++            <SquareTerminalIcon className="size-4" />
+           </Toggle>
+         </SharedTooltipTrigger>
+       ) : null}
+@@ -157,6 +160,7 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
+               onToggleRightPanel();
+               if (shouldFocusChat) requestWorkspaceContentFocus(ownerDocument);
+             }}
++            data-gate-icon="pages"
+             aria-label={gt`Toggle right panel`}
+             data-right-panel-toggle
+             variant="ghost"
+diff --git a/apps/web/src/components/chat/ProviderModelPicker.tsx b/apps/web/src/components/chat/ProviderModelPicker.tsx
+index e2019911..28387f32 100644
+--- a/apps/web/src/components/chat/ProviderModelPicker.tsx
++++ b/apps/web/src/components/chat/ProviderModelPicker.tsx
+@@ -1,3 +1,4 @@
++import { ModelPortrait } from "~/bg/Portrait";
+ import {
+   ANTIGRAVITY_DEFAULT_MODEL,
+   type ProviderInstanceId,
+@@ -263,20 +264,14 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
+       ? gt`Choose models`
+       : selectedEntries.length > 2
+         ? gt`${plural(
+-            { count: selectedEntries.length - 2 },
++            { count: selectedEntries.length - 1 },
+             {
+               one: part`${{
+-                models: selectedEntries
+-                  .slice(0, 2)
+-                  .map((selection) => selection.label)
+-                  .join(", "),
+-              }}, ${{ count: selectedEntries.length - 2 }} more`,
++                models: selectedEntries[0]!.label,
++              }}, ${{ count: selectedEntries.length - 1 }} more`,
+               other: part`${{
+-                models: selectedEntries
+-                  .slice(0, 2)
+-                  .map((selection) => selection.label)
+-                  .join(", "),
+-              }}, ${{ count: selectedEntries.length - 2 }} more`,
++                models: selectedEntries[0]!.label,
++              }}, ${{ count: selectedEntries.length - 1 }} more`,
+             },
+           )}`
+         : selectedEntries.map((selection) => selection.label).join(", ")
+@@ -411,45 +406,56 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
+               aria-hidden="true"
+             >
+               {selectedEntries
+-                .slice(0, 3)
++                .slice(0, 4)
+                 .map((selection) =>
+                   selection.entry ? (
+-                    <ProviderInstanceIcon
++                    <ModelPortrait
+                       key={`${selection.instanceId}:${selection.model}`}
+-                      driverKind={selection.entry.driverKind}
+-                      displayName={selection.entry.displayName}
+-                      accentColor={selection.entry.accentColor}
+-                      acpRegistryAgentId={selection.entry.acpRegistryAgentId}
+-                      acpRegistryIconUrl={selection.entry.acpRegistryIconUrl}
+-                      className="size-4 rounded-full bg-(--chat-composer-glass-surface,var(--background)) ring-2 ring-(--chat-composer-glass-surface,var(--background))"
+-                      iconClassName="size-4"
+-                    />
++                      model={selection.model}
++                      provider={selection.entry.driverKind}
++                    >
++                      <ProviderInstanceIcon
++                        driverKind={selection.entry.driverKind}
++                        displayName={selection.entry.displayName}
++                        accentColor={selection.entry.accentColor}
++                        acpRegistryAgentId={selection.entry.acpRegistryAgentId}
++                        acpRegistryIconUrl={selection.entry.acpRegistryIconUrl}
++                        className="size-4 rounded-full bg-(--chat-composer-glass-surface,var(--background)) ring-2 ring-(--chat-composer-glass-surface,var(--background))"
++                        iconClassName="size-4"
++                      />
++                    </ModelPortrait>
+                   ) : null,
+                 )}
+-              {selectedEntries.length > 3 ? (
++              {selectedEntries.length > 4 ? (
+                 <span className="relative z-30 flex size-4 items-center justify-center rounded-full bg-(--chat-composer-glass-surface,var(--background)) text-3xs ring-2 ring-(--chat-composer-glass-surface,var(--background))">
+-                  +{selectedEntries.length - 3}
++                  +{selectedEntries.length - 4}
+                 </span>
+               ) : null}
+             </span>
+           ) : activeEntry && props.triggerLabel === undefined ? (
+             // Narrow compacted composers hide the provider icon before truncating the name.
+             <span data-chat-provider-model-picker-icon className="contents">
+-              <ProviderInstanceIcon
+-                driverKind={activeEntry.driverKind}
+-                displayName={activeEntry.displayName}
+-                accentColor={activeEntry.accentColor}
+-                acpRegistryAgentId={activeEntry.acpRegistryAgentId}
+-                acpRegistryIconUrl={activeEntry.acpRegistryIconUrl}
+-                showBadge={showInstanceBadge}
+-                className="size-4"
+-                iconClassName={cn("size-4", props.activeProviderIconClassName)}
+-                indicatorBackground={props.instanceIndicatorBackground ?? "var(--contrast-input)"}
+-                badgeClassName={cn(
+-                  "right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs",
+-                  size === "xs" && "shadow-none",
+-                )}
+-              />
++              <ModelPortrait
++                model={selectedModel?.slug ?? props.model}
++                provider={activeEntry.driverKind}
++                badge={showInstanceBadge}
++              >
++                <ProviderInstanceIcon
++                  driverKind={activeEntry.driverKind}
++                  displayName={activeEntry.displayName}
++                  accentColor={activeEntry.accentColor}
++                  acpRegistryAgentId={activeEntry.acpRegistryAgentId}
++                  acpRegistryIconUrl={activeEntry.acpRegistryIconUrl}
++                  showBadge={showInstanceBadge}
++                  className="size-4"
++                  iconClassName={cn("size-4", props.activeProviderIconClassName)}
++                  indicatorBackground={props.instanceIndicatorBackground ?? "var(--contrast-input)"}
++                  badgeClassName={cn(
++                    "right-[-0.125rem] bottom-[-0.125rem] h-3 min-w-3 px-0.5 text-5xs",
++                    size === "xs" && "shadow-none",
++                  )}
++                />
++              </ModelPortrait>
+             </span>
+           ) : null}
+           {props.isComposerOwned ? (
+diff --git a/apps/web/src/components/chat/ThreadDetailsBlocks.tsx b/apps/web/src/components/chat/ThreadDetailsBlocks.tsx
+index 77dc75ee..d1668d56 100644
+--- a/apps/web/src/components/chat/ThreadDetailsBlocks.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsBlocks.tsx
+@@ -171,6 +171,7 @@ export function ThreadDetailsBlocks(props: {
+                     : `${group}-${runs.slice(0, index).filter((other) => other[0]!.group === group).length}`
+                 }
+                 data-thread-details-unit
++                data-gate-group={group ?? undefined}
+                 // A unit hides when its blocks render nothing; a divider follows only a unit that shows.
+                 className={cn(
+                   "not-has-[[data-thread-details-block]:not(:empty)]:hidden",
+@@ -184,7 +185,8 @@ export function ThreadDetailsBlocks(props: {
+                   <ThreadDetailsSection
+                     headingId={`thread-details-${run[0]!.id}-group-heading`}
+                     title={groupTitles[group]}
+-                    showHeading={false}
++                    showHeading={group === "workspace" && props.density === "full"}
++                    data-gate-plaque={group === "workspace" && groupTitles[group] === "Workspace" ? "workspace" : undefined}
+                     separated={false}
+                   >
+                     <div className="flex flex-col">{rows}</div>
+diff --git a/apps/web/src/components/chat/ThreadRelationshipIcon.tsx b/apps/web/src/components/chat/ThreadRelationshipIcon.tsx
+index 7e285c66..60cd8337 100644
+--- a/apps/web/src/components/chat/ThreadRelationshipIcon.tsx
++++ b/apps/web/src/components/chat/ThreadRelationshipIcon.tsx
+@@ -74,7 +74,10 @@ export function ThreadRelationshipIcon({
+     : undefined;
+   const showInstanceBadge = entry !== undefined && shouldShowInstanceBadge(entry, providerEntries);
+   return (
+-    <span className="relative inline-flex size-4 shrink-0 items-center justify-center">
++    <span
++      className="relative inline-flex size-4 shrink-0 items-center justify-center"
++      data-gate-relationship={driver ? "provider" : "symbol"}
++    >
+       {driver ? (
+         <ProviderInstanceIcon
+           driverKind={driver}
+@@ -91,6 +94,7 @@ export function ThreadRelationshipIcon({
+         <FallbackIcon className={iconClassName} />
+       )}
+       <span
++        data-gate-activity={status ?? "unknown"}
+         className={cn(
+           "absolute -right-1 size-2 rounded-full border-2 border-card",
+           anyInstanceBadge ? "-top-1" : "-bottom-1",
+diff --git a/apps/web/src/components/chat/TimelineAssistantRows.tsx b/apps/web/src/components/chat/TimelineAssistantRows.tsx
+index 210c56e4..9a530496 100644
+--- a/apps/web/src/components/chat/TimelineAssistantRows.tsx
++++ b/apps/web/src/components/chat/TimelineAssistantRows.tsx
+@@ -1,3 +1,4 @@
++import { Speaker } from "~/bg/Portrait";
+ import { ReadAloudButton, toastReadAloudError } from "./ReadAloudButton";
+ import {
+   clearReadAloudHover,
+@@ -49,8 +50,8 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
+ 
+   return (
+     <>
+-      <div className="relative min-w-0 px-1 py-0.5">
+-        <MessageAuthorHeading>T3 Code</MessageAuthorHeading>
++      <div data-gate-answer="" className="relative min-w-0 px-1 py-0.5">
++        <Speaker runs={ctx.runs} runId={row.message.runId ?? row.projectedItem?.item.runId} />
+         <div
+           data-thread-find-text="true"
+           ref={readAloudHighlightRoot(readAloudId)}
+@@ -184,6 +185,7 @@ function AssistantForkButton({
+               () => setBusy(false),
+             );
+           }}
++          data-gate-inlay="fork"
+           aria-label={gt`Fork from this response`}
+         />
+       }
+@@ -309,6 +311,7 @@ function AssistantReplyButton({ message, itemId }: { message: ChatMessage; itemI
+           size="xs"
+           variant="ghost-muted"
+           onClick={reply}
++          data-gate-inlay="reply"
+           aria-label={gt`Reply to this response`}
+         />
+       }
+diff --git a/apps/web/src/components/chat/TimelineMinimap.tsx b/apps/web/src/components/chat/TimelineMinimap.tsx
+index 8f57c838..4b3c30cf 100644
+--- a/apps/web/src/components/chat/TimelineMinimap.tsx
++++ b/apps/web/src/components/chat/TimelineMinimap.tsx
+@@ -330,6 +330,7 @@ function TimelineMinimapNavigationButton({
+         }
+       >
+         <Button
++          data-gate-icon={previous ? "up" : "down"}
+           aria-label={label}
+           disabled={disabled}
+           onClick={onClick}
+diff --git a/apps/web/src/components/chat/TimelineSystemDivider.tsx b/apps/web/src/components/chat/TimelineSystemDivider.tsx
+index d9d28017..4b54d8b5 100644
+--- a/apps/web/src/components/chat/TimelineSystemDivider.tsx
++++ b/apps/web/src/components/chat/TimelineSystemDivider.tsx
+@@ -44,6 +44,7 @@ export function TimelineSystemDivider(props: {
+ 
+   return (
+     <div
++      data-gate-divider={props.tone ?? "neutral"}
+       className={cn(
+         "flex min-w-0 items-center gap-2 py-2 text-2xs text-muted-foreground",
+         props.tone === "danger" && "text-destructive",
+diff --git a/apps/web/src/components/chat/TimelineToolActivityIcon.tsx b/apps/web/src/components/chat/TimelineToolActivityIcon.tsx
+index 2e9977a1..34ef70f8 100644
+--- a/apps/web/src/components/chat/TimelineToolActivityIcon.tsx
++++ b/apps/web/src/components/chat/TimelineToolActivityIcon.tsx
+@@ -59,6 +59,7 @@ export type WorkEntryIconName =
+ function BrowserAppIcon({ className }: { className: string }) {
+   return (
+     <svg
++      data-gate-inlay="browser"
+       viewBox="0 0 24 24"
+       fill="none"
+       stroke="currentColor"
+diff --git a/apps/web/src/components/chat/TimelineWorkGroupRows.tsx b/apps/web/src/components/chat/TimelineWorkGroupRows.tsx
+index 32966cff..6d05ad41 100644
+--- a/apps/web/src/components/chat/TimelineWorkGroupRows.tsx
++++ b/apps/web/src/components/chat/TimelineWorkGroupRows.tsx
+@@ -368,7 +368,7 @@ export function WorkingTimelineRow({ row }: { row: Extract<TimelineRow, { kind:
+     <T>Working...</T>
+   );
+   return (
+-    <div className="border-b border-border/60 pb-2 pt-1">
++    <div data-gate-progress="running" className="border-b border-border/60 pb-2 pt-1">
+       <div className="flex h-6 min-w-0 items-baseline gap-2 px-1 text-sm leading-relaxed text-muted-foreground tabular-nums">
+         <span
+           ref={shimmer ? observeVisibleAnimation : undefined}
+diff --git a/apps/web/src/components/chat/WorkLog.tsx b/apps/web/src/components/chat/WorkLog.tsx
+index b836858b..f4cfa0fb 100644
+--- a/apps/web/src/components/chat/WorkLog.tsx
++++ b/apps/web/src/components/chat/WorkLog.tsx
+@@ -59,6 +59,7 @@ type LineProps = Omit<ComponentProps<"div">, "className" | "style" | "children">
+ function WorkLogLine({ icon, label, trailing, wrapLabel, ...lineProps }: RowContent & LineProps) {
+   return (
+     <div
++      data-gate-work-line=""
+       {...lineProps}
+       className={cn(
+         "flex min-h-6 min-w-0 gap-1.5 text-sm leading-relaxed select-none [&_*]:select-none",
+@@ -172,6 +173,7 @@ export function WorkLogDetails({
+   return (
+     <div
+       ref={scrollerRef}
++      data-gate-work-details={kind}
+       onScroll={(event) => {
+         const { scrollHeight, scrollTop, clientHeight } = event.currentTarget;
+         atLiveEdgeRef.current = scrollHeight - scrollTop - clientHeight <= LIVE_EDGE_PX;
+diff --git a/apps/web/src/components/chat/providerIconUtils.ts b/apps/web/src/components/chat/providerIconUtils.ts
+index 565dc25c..15595caf 100644
+--- a/apps/web/src/components/chat/providerIconUtils.ts
++++ b/apps/web/src/components/chat/providerIconUtils.ts
+@@ -40,5 +40,7 @@ export function getTriggerDisplayModelName(
+   driverKind: ProviderDriverKind | null | undefined,
+ ): string {
+   const shortName = resolveModelShortName(model, driverKind);
++  // A qualifier on its own no longer identifies the model behind a portrait.
++  if (shortName && /^[·•|]/u.test(shortName.trimStart())) return getDisplayModelName(model);
+   return getDisplayModelName({ ...model, shortName }, { preferShortName: true });
+ }
+diff --git a/apps/web/src/components/chat/threadDetailsPanelStyles.ts b/apps/web/src/components/chat/threadDetailsPanelStyles.ts
+index edc5b81c..72f58c12 100644
+--- a/apps/web/src/components/chat/threadDetailsPanelStyles.ts
++++ b/apps/web/src/components/chat/threadDetailsPanelStyles.ts
+@@ -30,7 +30,7 @@ export const THREAD_DETAILS_PANEL_LOCKED_ROW_CLASS = `h-8 w-full min-w-0 justify
+ 
+ export const THREAD_DETAILS_PANEL_ICON_CLASS = "size-4 shrink-0 text-muted-foreground";
+ 
+-export const THREAD_DETAILS_PANEL_CHEVRON_CLASS = "size-4 shrink-0 text-muted-foreground";
++export const THREAD_DETAILS_PANEL_CHEVRON_CLASS = "gate-arrow size-4 shrink-0 text-muted-foreground";
+ 
+ export const THREAD_DETAILS_PANEL_ICON_ACTION_CLASS = `size-6 justify-center rounded-md border-transparent bg-transparent p-0 sm:size-6 ${THREAD_DETAILS_PANEL_ROW_SURFACE_CLASS}`;
+ 
+diff --git a/apps/web/src/components/composerInlineChip.ts b/apps/web/src/components/composerInlineChip.ts
+index ebfe3433..7584c3e4 100644
+--- a/apps/web/src/components/composerInlineChip.ts
++++ b/apps/web/src/components/composerInlineChip.ts
+@@ -1,4 +1,4 @@
+-export const SKILL_CHIP_ICON_SVG = `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`;
++export const SKILL_CHIP_ICON_SVG = `<svg data-gate-inlay="skill" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`;
+ 
+ export function middleTruncateAttachmentName(name: string, maxCharacters = 36): string {
+   const characters = Array.from(name);
+diff --git a/apps/web/src/components/diffs/StyledDiffCodeView.tsx b/apps/web/src/components/diffs/StyledDiffCodeView.tsx
+index 48ed223b..01c77f14 100644
+--- a/apps/web/src/components/diffs/StyledDiffCodeView.tsx
++++ b/apps/web/src/components/diffs/StyledDiffCodeView.tsx
+@@ -131,14 +131,14 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
+ }
+ 
+ :is([data-separator="line-info"], [data-separator="line-info-basic"]) [data-separator-content] {
+-  color: color-mix(in srgb, var(--code-foreground) 50%, var(--code-background)) !important;
++  color: var(--gate-diff-context-ink, color-mix(in srgb, var(--code-foreground) 50%, var(--code-background))) !important;
+   font-family: var(--font-sans) !important;
+-  font-size: 11px !important;
++  font-size: var(--gate-diff-caption-size, 11px) !important;
+   text-decoration: none !important;
+ }
+ 
+ :is([data-separator="line-info"], [data-separator="line-info-basic"]) [data-expand-button] {
+-  color: color-mix(in srgb, var(--code-foreground) 50%, var(--code-background)) !important;
++  color: var(--gate-diff-context-ink, color-mix(in srgb, var(--code-foreground) 50%, var(--code-background))) !important;
+ }
+ 
+ :is([data-separator="line-info"], [data-separator="line-info-basic"])[data-expand-index]
+@@ -171,7 +171,7 @@ export const DIFF_VIEW_UNSAFE_CSS = `${DIFF_SURFACE_THEME_UNSAFE_CSS}
+ [data-diffs-header] [data-additions-count],
+ [data-diffs-header] [data-deletions-count] {
+   font-family: var(--font-mono) !important;
+-  font-size: 11px !important;
++  font-size: var(--gate-diff-caption-size, 11px) !important;
+   font-variant-numeric: tabular-nums;
+   line-height: 1 !important;
+ }
+diff --git a/apps/web/src/components/files/FilePreviewPanel.tsx b/apps/web/src/components/files/FilePreviewPanel.tsx
+index 2316af14..991824b7 100644
+--- a/apps/web/src/components/files/FilePreviewPanel.tsx
++++ b/apps/web/src/components/files/FilePreviewPanel.tsx
+@@ -1936,7 +1936,7 @@ function FilePreviewPanelContent({
+               pressed={wordWrap}
+               onPress={() => setWordWrapOverride(!wordWrap)}
+             >
+-              <WrapTextIcon className="size-3.5" />
++              <WrapTextIcon className="size-3.5" data-gate-inlay="wrap" />
+             </FileSurfaceAction>
+           ) : null}
+           {canToggleRendered && renderedMode ? (
+@@ -1967,7 +1967,11 @@ function FilePreviewPanelContent({
+               label={isCopied ? gt`Copied` : gt`Copy contents`}
+               onPress={() => copyToClipboard(copyableContents, previewPath)}
+             >
+-              {isCopied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
++              {isCopied ? (
++                <CheckIcon className="size-3.5" data-gate-inlay="done" />
++              ) : (
++                <CopyIcon className="size-3.5" data-gate-inlay="copy" />
++              )}
+             </FileSurfaceAction>
+           ) : null}
+           {showsLargeText && absolutePath && relativePath ? (
+@@ -1990,7 +1994,7 @@ function FilePreviewPanelContent({
+           ) : null}
+           {handleSave ? (
+             <FileSurfaceAction label={gt`Save file`} onPress={handleSave}>
+-              <DownloadIcon className="size-3.5" />
++              <DownloadIcon className="size-3.5" data-gate-inlay="pull" />
+             </FileSurfaceAction>
+           ) : null}
+           {/* Document previews render their actions here instead of a second header row. */}
+@@ -2001,7 +2005,7 @@ function FilePreviewPanelContent({
+               pressed={explorerOpen}
+               onPress={toggleExplorer}
+             >
+-              <FolderTree className="size-3.5" />
++              <FolderTree className="size-3.5" data-gate-inlay="projects" />
+             </FileSurfaceAction>
+           ) : null}
+         </div>
+diff --git a/apps/web/src/components/pullRequest/ChangeBreakdownGrid.tsx b/apps/web/src/components/pullRequest/ChangeBreakdownGrid.tsx
+index 8e2e7604..4e582100 100644
+--- a/apps/web/src/components/pullRequest/ChangeBreakdownGrid.tsx
++++ b/apps/web/src/components/pullRequest/ChangeBreakdownGrid.tsx
+@@ -22,7 +22,10 @@ export function ChangeBreakdownGrid({
+   const gt = useGT();
+   const m = useMessages();
+   return (
+-    <div className="grid grid-cols-[auto_auto_auto] justify-start gap-x-4 gap-y-1 py-0.5 font-mono tabular-nums">
++    <div
++      data-gate-breakdown=""
++      className="grid grid-cols-[auto_auto_auto] justify-start gap-x-4 gap-y-1 py-0.5 font-mono tabular-nums"
++    >
+       {(Object.keys(KIND_LABELS) as Array<keyof typeof KIND_LABELS>).map((kind) => {
+         const { additions, deletions } = breakdown[kind];
+         return additions === 0 && deletions === 0 ? null : (
+diff --git a/apps/web/src/components/settings/ProjectIconPickerDialog.tsx b/apps/web/src/components/settings/ProjectIconPickerDialog.tsx
+index f84a2e4b..860a4992 100644
+--- a/apps/web/src/components/settings/ProjectIconPickerDialog.tsx
++++ b/apps/web/src/components/settings/ProjectIconPickerDialog.tsx
+@@ -31,7 +31,7 @@ const DEFAULT_ICON = "folder-code";
+ 
+ function PickerIcon({ name }: { name: string }) {
+   const icon = lucideIconByName(name);
+-  return icon ? createElement(icon, { className: "size-5" }) : null;
++  return icon ? createElement(icon, { className: "size-5 gate-project-option" }) : null;
+ }
+ 
+ function iconLabel(name: string): string {
+diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
+index f6fa7382..92f32ab2 100644
+--- a/apps/web/src/components/settings/SettingsPanels.tsx
++++ b/apps/web/src/components/settings/SettingsPanels.tsx
+@@ -2,6 +2,7 @@ import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+ import { m as resolveMessage } from "~/i18n/messages";
+ import { useAtomValue } from "@effect/atom-react";
+ import { NotificationSettings } from "./NotificationSettings";
++import { GateNotificationSounds } from "../../bg/CueSettings";
+ import { SidebarNavigationSettings } from "./SidebarNavigationSettings";
+ import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
+ import { PRIVACY_POLICY_URL } from "../../legalLinks";
+@@ -890,6 +891,7 @@ export function GeneralSettingsPanel() {
+     <SettingsPageContainer>
+       <SettingsSection id="notifications" title={gt`Notifications`}>
+         <NotificationSettings />
++        <GateNotificationSounds mode={settings.notificationMode} />
+         <SettingsRow
+           {...setting("in-app-notifications")}
+           description={
+diff --git a/apps/web/src/components/sidebar/SidebarChrome.tsx b/apps/web/src/components/sidebar/SidebarChrome.tsx
+index 41d7914b..87011464 100644
+--- a/apps/web/src/components/sidebar/SidebarChrome.tsx
++++ b/apps/web/src/components/sidebar/SidebarChrome.tsx
+@@ -64,6 +64,7 @@ export const SidebarChromeHeader = memo(function SidebarChromeHeader({
+ 
+   return (
+     <div
++      data-gate-chrome=""
+       className={cn(
+         "relative flex h-[var(--workspace-topbar-height)] shrink-0 flex-row items-center gap-2 pr-3",
+         isElectron && "drag-region",
+@@ -146,6 +147,7 @@ function HistoryNavigationButton({
+     <SharedTooltipTrigger
+       render={
+         <Button
++          data-gate-icon={direction}
+           aria-label={label}
+           className={cn(
+             "[-webkit-app-region:no-drag]",
+@@ -188,7 +190,10 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
+ 
+ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
+   return (
+-    <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
++    <span
++      data-gate-brand=""
++      className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight"
++    >
+       <T3Wordmark aria-label="T3" className="h-[1cap] w-auto shrink-0" />
+       <span
+         className={cn(
+@@ -204,10 +209,12 @@ function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
+ }
+ 
+ function SidebarUtilityItem({
++  glyph,
+   icon,
+   label,
+   onClick,
+ }: {
++  glyph: "balance" | "request" | "issue" | "usage";
+   icon: ReactNode;
+   label: string;
+   onClick: () => void;
+@@ -216,7 +223,13 @@ function SidebarUtilityItem({
+     <SidebarMenuItem className="shrink-0">
+       <SharedTooltipTrigger
+         render={
+-          <SidebarMenuButton aria-label={label} onClick={onClick} size="icon">
++          <SidebarMenuButton
++            aria-label={label}
++            onClick={onClick}
++            size="icon"
++            data-gate-icon={glyph === "balance" ? glyph : "socket"}
++            data-gate-inlay={glyph === "balance" ? undefined : glyph}
++          >
+             {icon}
+           </SidebarMenuButton>
+         }
+@@ -284,12 +297,14 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
+       ) : (
+         <>
+           <SidebarUtilityItem
++            glyph="balance"
+             icon={<SettingsIcon />}
+             label={gt`Settings`}
+             onClick={handleSettingsClick}
+           />
+           {pullRequestsSupported && !hiddenEntries.includes("pullRequests") ? (
+             <SidebarUtilityItem
++              glyph="request"
+               icon={<PullRequestGlyph.pullRequest />}
+               label={gt`Pull requests`}
+               onClick={handlePullRequestsClick}
+@@ -297,6 +312,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
+           ) : null}
+           {issuesSupported && !hiddenEntries.includes("issues") ? (
+             <SidebarUtilityItem
++              glyph="issue"
+               icon={<IssueGlyph.issue />}
+               label={gt({ context: "sidebar link to the list of issues" })`Issues`}
+               onClick={handleIssuesClick}
+@@ -304,6 +320,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
+           ) : null}
+           {!hiddenEntries.includes("usage") ? (
+             <SidebarUtilityItem
++              glyph="usage"
+               icon={<ChartNoAxesColumnIcon />}
+               label={gt`Usage`}
+               onClick={handleUsageClick}
+diff --git a/apps/web/src/components/sidebar/SidebarProjectScopeMenu.tsx b/apps/web/src/components/sidebar/SidebarProjectScopeMenu.tsx
+index 34d98d8a..a12332ee 100644
+--- a/apps/web/src/components/sidebar/SidebarProjectScopeMenu.tsx
++++ b/apps/web/src/components/sidebar/SidebarProjectScopeMenu.tsx
+@@ -241,6 +241,9 @@ export function SidebarProjectScopeMenu({
+       <ComboboxTrigger
+         render={
+           <SidebarHeaderIconButton
++            data-gate-icon="socket"
++            data-gate-pointer="chest"
++            data-gate-inlay={scopedProjectGroups.length ? undefined : "projects"}
+             label={
+               scopedProjectGroups.length > 0
+                 ? gt`Projects: ${{
+diff --git a/apps/web/src/components/sidebar/SidebarThreadHeader.tsx b/apps/web/src/components/sidebar/SidebarThreadHeader.tsx
+index 552c325f..db4af32e 100644
+--- a/apps/web/src/components/sidebar/SidebarThreadHeader.tsx
++++ b/apps/web/src/components/sidebar/SidebarThreadHeader.tsx
+@@ -60,9 +60,12 @@ export function SidebarThreadHeader({
+     : gt`New thread`;
+ 
+   return (
+-    <div className="isolate flex items-center gap-1">
++    <div data-gate-search="" className="isolate flex items-center gap-1">
+       <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-within:bg-sidebar-row-hover focus-within:text-sidebar-foreground focus-within:ring-1 focus-within:ring-inset focus-within:ring-ring/70">
+-        <SearchIcon className="size-4 shrink-0 text-(--sidebar-icon-color)" />
++        <SearchIcon
++          data-gate-inlay="search"
++          className="size-4 shrink-0 text-(--sidebar-icon-color)"
++        />
+         <SidebarInput
+           ref={searchInputRef}
+           nativeInput
+@@ -129,6 +132,7 @@ export function SidebarThreadHeader({
+       <div className="flex shrink-0 items-center">
+         {hasProjects ? projectScope : null}
+         <SidebarHeaderIconButton
++          data-gate-icon="quill"
+           label={gt`New thread`}
+           tooltip={
+             showNewThreadInProjectHint ? (
+diff --git a/apps/web/src/components/sidebar/SidebarThreadRow.tsx b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
+index 7e908ea5..6b353d43 100644
+--- a/apps/web/src/components/sidebar/SidebarThreadRow.tsx
++++ b/apps/web/src/components/sidebar/SidebarThreadRow.tsx
+@@ -1,3 +1,4 @@
++import { ThreadPortrait } from "~/bg/Portrait";
+ import { formatModelSlugName } from "@t3tools/shared/model";
+ import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
+ import { useAtomMount, useAtomValue } from "@effect/atom-react";
+@@ -1296,6 +1297,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+               ),
+       )}
+       dir={textDirection(thread.title)}
++      data-gate-thread-title=""
+     >
+       {thread.title}
+       {isRegeneratingTitle ? (
+@@ -1422,6 +1424,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+     <EnvironmentMachineIcon
+       aria-hidden
+       kind={props.environmentMachine}
++      data-gate-machine={props.environmentMachine}
+       className="size-3.5 shrink-0 text-icon-muted"
+     />
+   );
+@@ -2096,6 +2099,9 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+             aria-label={accessibility.label}
+             aria-current={accessibility.current}
+             data-testid="sidebar-row-card"
++            data-gate-thread=""
++            data-gate-current={props.isActive || undefined}
++            data-gate-status={status}
+             aria-busy={isRegeneratingTitle || undefined}
+             className={rowSurfaceClassName}
+             onClick={handleClick}
+@@ -2115,8 +2121,15 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
+             "relative z-10 px-(--sidebar-row-content-inset) py-(--sidebar-content-inset)",
+             titleGrows ? "min-h-(--sidebar-card-height)" : "h-(--sidebar-card-height)",
+           )}
++          data-gate-card=""
+           style={{ "--sidebar-card-height": cardHeight } as CSSProperties}
+         >
++          <ThreadPortrait
++            model={thread.modelSelection.model}
++            provider={providerEntry?.driverKind ?? modelInstanceId}
++            status={status}
++            active={props.isActive}
++          />
+           <div
+             className={cn(
+               "flex min-w-0 gap-1.5",
+diff --git a/apps/web/src/components/sidebar/SidebarUpdatePill.tsx b/apps/web/src/components/sidebar/SidebarUpdatePill.tsx
+index bf95ddc2..71b7ea34 100644
+--- a/apps/web/src/components/sidebar/SidebarUpdatePill.tsx
++++ b/apps/web/src/components/sidebar/SidebarUpdatePill.tsx
+@@ -492,6 +492,7 @@ function SidebarUpdateControl() {
+     } else {
+       const updateButton = (
+         <button
++          data-gate-update=""
+           type="button"
+           aria-label={
+             idleTooltip?.detail ? gt`${{ tooltip }}: ${{ detail: idleTooltip.detail }}` : tooltip
+diff --git a/apps/web/src/components/ui/shared-tooltip.tsx b/apps/web/src/components/ui/shared-tooltip.tsx
+index 10333c18..e337f144 100644
+--- a/apps/web/src/components/ui/shared-tooltip.tsx
++++ b/apps/web/src/components/ui/shared-tooltip.tsx
+@@ -54,6 +54,8 @@ interface SharedTooltipState extends SharedTooltipContent {
+   readonly open: boolean;
+   /** Jump to the new anchor instead of sliding there from the previous one. */
+   readonly instant: boolean;
++  /** Only a fresh mouse dwell gets the scroll reveal. */
++  readonly unfold?: boolean;
+ }
+ 
+ interface HoveredTrigger {
+@@ -135,7 +137,9 @@ export function SharedTooltipProvider({ children }: { children: ReactNode }) {
+   const [state, setState] = useState<SharedTooltipState | null>(null);
+   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+   const pending = useRef<SharedTooltipState | null>(null);
+-  const lastClosedAt = useRef(0);
++  // A freshly mounted provider has never closed a tooltip. On a fast launch the
++  // page clock can still be inside the 400 ms reopening window.
++  const lastClosedAt = useRef(Number.NEGATIVE_INFINITY);
+   const current = useRef<SharedTooltipState | null>(null);
+   const hovered = useRef<WeakMap<HTMLElement, HoveredTrigger>>(new WeakMap());
+   const popupRef = useRef<HTMLDivElement | null>(null);
+@@ -196,7 +200,7 @@ export function SharedTooltipProvider({ children }: { children: ReactNode }) {
+         commit(next);
+         return;
+       }
+-      pending.current = next;
++      pending.current = { ...next, unfold: true };
+       timer.current = setTimeout(() => {
+         const next = pending.current;
+         pending.current = null;
+@@ -389,6 +393,7 @@ export function SharedTooltipProvider({ children }: { children: ReactNode }) {
+             sideOffset={state.sideOffset ?? 4}
+             variant={state.variant ?? "default"}
+             instantPosition={state.instant}
++            data-gate-fast={state.unfold ? undefined : ""}
+             className={cn("pointer-events-auto", state.className)}
+             onMouseEnter={() => api.holdOpen()}
+             onMouseLeave={(event) => {
+diff --git a/apps/web/src/components/ui/tooltip.tsx b/apps/web/src/components/ui/tooltip.tsx
+index e518f716..0c5cf764 100644
+--- a/apps/web/src/components/ui/tooltip.tsx
++++ b/apps/web/src/components/ui/tooltip.tsx
+@@ -180,6 +180,7 @@ function TooltipPopup({
+       >
+         <TooltipPrimitive.Popup
+           className={cn(
++            variant !== "glass" && "gate-tip",
+             "relative flex origin-(--transform-origin) rounded-md text-popover-foreground text-xs transition-[scale,opacity] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-md)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 data-instant:duration-0 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]",
+             variant === "glass"
+               ? "dropdown-glass shadow-xl shadow-black/25 before:hidden"
+@@ -193,9 +194,10 @@ function TooltipPopup({
+             className,
+           )}
+           data-slot="tooltip-popup"
++          data-gate-hint={variant}
+           {...props}
+         >
+-          <div className="min-w-0 px-2 py-1" data-slot="tooltip-viewport">
++          <div className="gate-tip-content min-w-0 px-2 py-1" data-slot="tooltip-viewport">
+             {variant === "path" && typeof children === "string" ? (
+               <TooltipPath>{children}</TooltipPath>
+             ) : (
+diff --git a/apps/web/src/lib/diffRendering.ts b/apps/web/src/lib/diffRendering.ts
+index 7350e341..11d6054a 100644
+--- a/apps/web/src/lib/diffRendering.ts
++++ b/apps/web/src/lib/diffRendering.ts
+@@ -1,3 +1,4 @@
++import { gateSyntax, gateTextMate } from "~/bg/syntax";
+ import { parsePatchFiles } from "@pierre/diffs/utils/parsePatchFiles";
+ import {
+   getResolvedOrResolveTheme,
+@@ -43,12 +44,15 @@ function syntaxThemeName(theme: "light" | "dark", syntax: ThemeSyntax): string {
+ 
+ // Imported syntax colors become a Highlights palette once it resolves; until then code keeps Pierre.
+ export function resolveDiffThemeName(theme: "light" | "dark"): DiffThemeName {
+-  const syntax = getAppliedThemeSyntax(theme);
++  const syntax = getAppliedThemeSyntax(theme) ?? (theme === "dark" ? gateSyntax : undefined);
+   if (!syntax) return DIFF_THEME_NAMES[theme];
+   const name = syntaxThemeName(theme, syntax);
+   if (hasResolvedThemes([name], "highlights")) return name;
+   if (!registeredSyntaxThemes.has(name)) {
+     registeredSyntaxThemes.add(name);
++    if (syntax === gateSyntax) {
++      registerCustomTheme(name, async () => gateTextMate(name), "textmate");
++    }
+     registerCustomTheme(
+       name,
+       async () => {
+diff --git a/apps/web/src/threadNotifications.ts b/apps/web/src/threadNotifications.ts
+index d78c1453..a9e4b11f 100644
+--- a/apps/web/src/threadNotifications.ts
++++ b/apps/web/src/threadNotifications.ts
+@@ -4,6 +4,7 @@ import { msg, type Msg } from "gt-react";
+ 
+ import completionUrl from "./assets/notification-completion.mp3";
+ import inputUrl from "./assets/notification-input.mp3";
++import { notificationClip, type AlertKind } from "./bg/cues";
+ 
+ type NotificationMode = ClientSettings["notificationMode"];
+ export const NOTIFICATION_MODE_LABELS = {
+@@ -81,6 +82,10 @@ export function setNotificationBadge(count: number) {
+   void bridge?.setNotificationBadge({ count, image }).catch(() => undefined);
+ }
+ 
++function alertClip(kind: AlertKind) {
++  return notificationClip(kind, kind === "completion" ? completionUrl : inputUrl);
++}
++
+ let audioContext: AudioContext | undefined;
+ const buffers = new Map<string, Promise<AudioBuffer>>();
+ /** When each sound's current playback ends, on the audio context's clock. */
+@@ -110,8 +115,9 @@ export function unlockNotificationAudio() {
+   void audioContext.resume().catch(() => undefined);
+   if (!firstUnlock) return;
+   // Fetch and decode during interaction so the first alert is ready when the thread finishes.
+-  for (const url of [completionUrl, inputUrl]) {
+-    void loadNotificationBuffer(audioContext, url).catch(() => undefined);
++  for (const kind of ["completion", "input"] as const) {
++    const clip = alertClip(kind);
++    if (clip) void loadNotificationBuffer(audioContext, clip.url).catch(() => undefined);
+   }
+ }
+ 
+@@ -121,15 +127,23 @@ export async function playNotificationSound(
+ ) {
+   if (!audioContext || audioContext.state !== "running") return;
+   const context = audioContext;
+-  const url = kind === "completion" ? completionUrl : inputUrl;
++  const clip = alertClip(kind);
++  if (!clip) return;
++  const { url, gain } = clip;
+   try {
+     const decoded = await loadNotificationBuffer(context, url);
+-    if (!shouldPlay() || context.state !== "running") return;
++    if (!shouldPlay() || context.state !== "running" || alertClip(kind)?.url !== url) return;
+     // Coalesce same-sound bursts after decode to avoid clipping; input and completion alerts keep separate slots.
+     if (context.currentTime < (playingUntil.get(url) ?? 0)) return;
+     const source = context.createBufferSource();
+     source.buffer = decoded;
+-    source.connect(context.destination);
++    if (gain === 1) source.connect(context.destination);
++    else {
++      const level = context.createGain();
++      level.gain.value = gain;
++      source.connect(level);
++      level.connect(context.destination);
++    }
+     source.start();
+     playingUntil.set(url, context.currentTime + decoded.duration);
+   } catch {

@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.env*
+build/
+*.zip
+*.png
+*.webp
+*.wav
+*.bif
+*.key
+*.log
+*.sqlite*

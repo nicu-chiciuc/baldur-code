@@ -2,20 +2,20 @@
 
 An unofficial classic RPG frontend for T3 Code Desktop. Pick your party, read replies beside painted portraits and open your tools from a stone inventory. Your existing projects, models and keyboard shortcuts still work the same way.
 
-**[Download Baldur Code for T3 Code 0.1.16](https://github.com/nicu-chiciuc/baldur-code/releases/download/v0.1.0/Baldur-Code-T3-0.1.16.zip)** · [Release notes and checksum](https://github.com/nicu-chiciuc/baldur-code/releases/tag/v0.1.0)
-
 Tested on macOS with **T3 Code Desktop 0.1.16**. Check **About T3 Code** first. This build targets that exact version. Compatibility with 0.1.18 and other releases is unverified.
 
 ![Baldur Code with four agent portraits and the side panel launcher](https://raw.githubusercontent.com/nicu-chiciuc/baldur-code/v0.1.0/docs/preview.png)
 
 ## Install
 
-1. Save any unsent work. Download the **Baldur-Code-T3-0.1.16.zip** release above and extract it somewhere permanent. The artwork and sound effects are included. No npm install or extra server is needed.
+Save any unsent work. The release includes the artwork and sound effects. No npm install or extra server is needed.
+
+1. Open [Releases](https://github.com/nicu-chiciuc/baldur-code/releases/tag/v0.1.0). Under **Assets**, choose **Baldur-Code-T3-0.1.16.zip** and extract it somewhere permanent.
 2. In T3 Code Desktop, open **View → Use Custom Frontend… → Browse…**. Select the extracted **Baldur-Code-T3-0.1.16** folder containing **index.html**, **assets** and **gate**.
 3. Choose **Trust and Use** only if you trust the build. A custom frontend can read conversations, access connected environments and run commands with your desktop permissions.
 4. Open **Settings → Appearance → Dark**. Light mode and forced colors hide the RPG artwork.
 
-If you see source files instead of **index.html**, you downloaded the GitHub source archive. Use the release ZIP linked above.
+GitHub’s **Source code (zip)** and **Source code (tar.gz)** are for building from source.
 
 **To switch back**, choose **View → Restore Bundled Frontend**. The native menu works even if the page is blank. If you already use a custom frontend, keep its folder path so you can select it again. See [T3’s custom frontend guide](https://github.com/pingdotgg/t3code/blob/v0.1.16/docs/user/custom-frontends.md).
 

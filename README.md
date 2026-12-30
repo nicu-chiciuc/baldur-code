@@ -2,6 +2,8 @@
 
 An unofficial classic RPG frontend for T3 Code Desktop. Pick your party, read replies beside painted portraits and open your tools from a stone inventory. Your existing projects, models and keyboard shortcuts still work the same way.
 
+**[Download from GitHub Releases](https://github.com/nicu-chiciuc/baldur-code/releases/tag/v0.1.0 "View the v0.1.0 release notes, ZIP and checksum on GitHub")** · [Installation instructions](#install)
+
 Tested on macOS with **T3 Code Desktop 0.1.16**. Check **About T3 Code** first. This build targets that exact version. Compatibility with 0.1.18 and other releases is unverified.
 
 ![Baldur Code with four agent portraits and the side panel launcher](https://raw.githubusercontent.com/nicu-chiciuc/baldur-code/v0.1.0/docs/preview.png)

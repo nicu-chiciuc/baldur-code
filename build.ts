@@ -1,4 +1,5 @@
 // Build from a release tag in an installed T3 checkout. Never patch that checkout.
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
@@ -18,13 +19,15 @@ import {
 import { join, resolve } from "node:path";
 import { checkedManifest } from "./t3/manifest.ts";
 import { desktopTheme } from "./t3/theme.ts";
+import { brandDesktop } from "./t3/branding.ts";
 import { gameSounds } from "./t3/src/cues.ts";
 
 const root = import.meta.dirname;
 const version = "0.1.16";
 const revision = "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff";
-const [checkout, pack] = process.argv.slice(2);
-assert(checkout && pack, "Supply an installed T3 checkout and an external media directory.");
+const [checkout] = process.argv.slice(2);
+const pack = join(root, "media");
+assert(checkout, "Supply the directory of a T3 v0.1.16 checkout with its dependencies installed.");
 const repo = resolve(checkout);
 const adapter = join(root, "t3");
 const ui = join(root, "ui");
@@ -44,7 +47,19 @@ const media = [
   ...Object.keys(gameSounds).map((key) => "sounds/" + key + ".wav"),
 ];
 assert.equal(media.filter((file) => file.startsWith("art/")).length, 178);
+const manifest = join(pack, "manifest.json");
+const entries: { file: string; sha256: string }[] = JSON.parse(read(manifest)).assets;
+assert.equal(media.length, 186);
+assert.deepEqual(entries.map((x) => x.file).sort(), [...media].sort());
+const checksums = new Map(entries.map((entry) => [entry.file, entry.sha256]));
 for (const file of media) {
+  assert.equal(
+    createHash("sha256")
+      .update(readFileSync(join(pack, file)))
+      .digest("hex"),
+    checksums.get(file),
+    file,
+  );
   const entry = lstatSync(join(pack, file));
   assert(entry.isFile() && entry.size > 0, file);
 }
@@ -53,7 +68,7 @@ mkdirSync(build, { recursive: true });
 const tmp = mkdtempSync(join(build, "stage-"));
 const name = "Baldur-Code-T3-" + version;
 const out = join(tmp, name);
-const archive = name + "-PRIVATE.zip";
+const archive = name + ".zip";
 try {
   const notices = Array.from(
     git("show", revision + ":third-party-licenses.config.json").matchAll(
@@ -101,6 +116,7 @@ try {
     ),
   );
   const web = join(tmp, "apps/web");
+  brandDesktop(web, pack);
   // Restrict Tailwind to web sources. A linked dependency tree can otherwise be
   // traversed by the scanner when the temporary build sits inside a Git repo.
   const css = join(web, "src/index.css");
@@ -153,6 +169,9 @@ try {
   writeFileSync(join(gate, "theme.css"), theme);
   for (const dir of ["art", "sounds"]) mkdirSync(join(gate, dir));
   for (const file of media) copyFileSync(join(pack, file), join(gate, file));
+  copyFileSync(manifest, join(gate, "manifest.json"));
+  for (const notice of ["LICENSE", "NOTICE.md"])
+    copyFileSync(join(root, notice), join(out, notice));
   copyFileSync(join(ui, "Lucide-LICENSE.txt"), join(out, "Lucide-LICENSE.txt"));
   copyFileSync(join(tmp, "LICENSE"), join(out, "T3-LICENSE.txt"));
   assert(existsSync(join(out, "third-party-licenses.json")));
@@ -183,7 +202,7 @@ try {
   run("zip", ["-Xqr", archive, name]);
   run("unzip", ["-tq", archive]);
   renameSync(join(tmp, archive), join(build, archive));
-  console.log("Private test only. Built", join(build, archive));
+  console.log("Built", join(build, archive));
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

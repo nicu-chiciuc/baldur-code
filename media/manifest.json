@@ -1,0 +1,943 @@
+{
+  "gameSource": "BioWare Baldur's Gate playable demo 1.00.000 (1999)",
+  "assets": [
+    {
+      "file": "art/dialogue.png",
+      "source": "GUIWBTP3.MOS [0 0 491 237]",
+      "sha256": "5e562bc43e3f56e2e4ebf1ffe56de8c3ccb4b6b1e087b0481e8b4fb200130fd6"
+    },
+    {
+      "file": "art/ink.png",
+      "source": "GUIWBTP3.MOS [14 11 462 216]",
+      "sha256": "1849af8c99477d62f5167baf8dd24ec82e2c2fa46bfa2d4c374d1c9b65a139f2"
+    },
+    {
+      "file": "art/rail.png",
+      "source": "GUIWBTP3.MOS [7 4 478 233]",
+      "sha256": "64ded28fe45f98933b928bb3be9a79c952a560e71e9166dfdeaa48e5856979b8"
+    },
+    {
+      "file": "art/plaque.png",
+      "source": "GUIRECBG.MOS [6 2 260 75]",
+      "sha256": "0e17b0f42487c6072fc470c4ccdcdcc68ad77abfc46a1f47134874aa23c19c44"
+    },
+    {
+      "file": "art/sheet.png",
+      "source": "GUIRECBG.MOS [304 84 202 258]",
+      "sha256": "1028839bf446df35e1e408194bc9e4756c3a32e365a7ced94415efc0307c3536"
+    },
+    {
+      "file": "art/scroll.png",
+      "source": "GUIINVHB.MOS [5 71 492 354]",
+      "sha256": "fb200f6aa223652eefeb5d85d3ed54d76d834d2cd2af7cbedc94cf43888e41fa"
+    },
+    {
+      "file": "art/slab.png",
+      "source": "STONETEX.MOS [0 0 512 480]",
+      "sha256": "0a3bdb111a392062a131748654fedabd7957027d227d608390a9556d5f4bf5f1"
+    },
+    {
+      "file": "art/stone.png",
+      "source": "STONETEX.MOS [10 10 492 460]",
+      "sha256": "71a0aaf716eef55e0d451b4767eb50478e199ad598bd3aecefa0749818bd6a52"
+    },
+    {
+      "file": "art/well.png",
+      "source": "GUIRECBG.MOS [186 87 121 185]",
+      "sha256": "e1f67ca623afff0725f08a2ef5b2f1cf34dd1933f69423a15d04348ad1f37cba"
+    },
+    {
+      "file": "art/notice.png",
+      "source": "GUIERR0B.MOS [0 0 250 86]",
+      "sha256": "c0062cde08d362a0106540bd004437be578a299ce82652c635ccfe944a954cef"
+    },
+    {
+      "file": "art/journey.png",
+      "source": "Panels/GTRSK001.png",
+      "sha256": "e6ecc59f4a45aaf17faceb2ccdd4926ae9e8931355f01c5795bfe14f0b62d9c2"
+    },
+    {
+      "file": "art/type-brand.png",
+      "source": "REALMS.BAM · Baldur's Gate",
+      "sha256": "3bba0cf01f6a92ca6a6461ee0fe2aa7217e69b2dc2f5cbfd0f311a59d2abba52"
+    },
+    {
+      "file": "art/type-baldur.png",
+      "source": "REALMS.BAM · Baldur Code",
+      "sha256": "5702b3e2412193dbb6c59c3f04f1eab54c5e09769f7af3981f01760ab5eaa47f"
+    },
+    {
+      "file": "art/type-workspace.png",
+      "source": "REALMS.BAM · Workspace",
+      "sha256": "32c4b9d548a7909a69f09a9418b3dfba656042c98dd2c2b5ef513c9055f71b1b"
+    },
+    {
+      "file": "art/type-library.png",
+      "source": "REALMS.BAM · Interface",
+      "sha256": "7c4e6abd331866faa53869b2144a49caa4b3ebbbf9bf19dc8e0c11bc435272ba"
+    },
+    {
+      "file": "art/type-portraits.png",
+      "source": "REALMS.BAM · Portraits",
+      "sha256": "8b24afee6226bb3a8436a51d60bc3dc8ad2a6c176b8fd5546461e1bbabf841a4"
+    },
+    {
+      "file": "art/type-controls.png",
+      "source": "REALMS.BAM · Controls",
+      "sha256": "1c03463ab2aafd9f1c5d07039aa363c7920a5655a6afb26a0f6f6868d515e942"
+    },
+    {
+      "file": "art/type-journal.png",
+      "source": "REALMS.BAM · Journal",
+      "sha256": "1c5cdef67bd16461cbfc59a9bc3a9ca92678e01c6dfa1c94a7c6f951502616ab"
+    },
+    {
+      "file": "art/type-models.png",
+      "source": "REALMS.BAM · Models",
+      "sha256": "0f49b93420245949878d337651ffca1b953c77dd3c01feee2d5e213b9d2c54c5"
+    },
+    {
+      "file": "art/type-panels.png",
+      "source": "REALMS.BAM · Panels",
+      "sha256": "7296f4d1dffd3570df0152e149a459997c51769fb74a0013ce70cc46aeb407b6"
+    },
+    {
+      "file": "art/icon-compass.png",
+      "source": "Controls/GUILSOP/000.png",
+      "sha256": "5d69072341a586e9851c6bdf3030bed36cd70d3987a2c60ee152c653f446b459"
+    },
+    {
+      "file": "art/icon-compass-press.png",
+      "source": "Controls/GUILSOP/001.png",
+      "sha256": "fc8d8ff2d0a7923f73d143972429b0899ef25235ff6aeec12b596ae646e49ed9"
+    },
+    {
+      "file": "art/icon-compass-lit.png",
+      "source": "Controls/GUILSOP/020.png",
+      "sha256": "eed72ced5dc347b8895471861945b92261dcd3b16df78eb16cba91a98d4c7fdf"
+    },
+    {
+      "file": "art/icon-pack.png",
+      "source": "Controls/GUILSOP/002.png",
+      "sha256": "536027d765d084cd0e26dacf79e1f329094eb12a60ba36b0ea6e389f4262debf"
+    },
+    {
+      "file": "art/icon-pack-press.png",
+      "source": "Controls/GUILSOP/003.png",
+      "sha256": "227f8920445ed30fef9f461f81ab590a05ee3843555bc0b7dd8f2ce186f6c6c4"
+    },
+    {
+      "file": "art/icon-pack-lit.png",
+      "source": "Controls/GUILSOP/021.png",
+      "sha256": "46fd619750b9d1956b739482ec3df69ff9e0c1eaa3def3baa51a224ccdef849e"
+    },
+    {
+      "file": "art/icon-quill.png",
+      "source": "Controls/GUILSOP/004.png",
+      "sha256": "6e61319d7e0ea12fb2fc9a01a532a975532875deead59e38a34d41b1c6ccdd49"
+    },
+    {
+      "file": "art/icon-quill-press.png",
+      "source": "Controls/GUILSOP/005.png",
+      "sha256": "377f29efbbe91b22099a26572f9f179867675476f05b2efc08c59d8b406be38d"
+    },
+    {
+      "file": "art/icon-quill-lit.png",
+      "source": "Controls/GUILSOP/022.png",
+      "sha256": "70f9597130fe6f8f10afe5b7c2441e879b2a741e8029df419c93decf3fb20044"
+    },
+    {
+      "file": "art/icon-profile.png",
+      "source": "Controls/GUILSOP/006.png",
+      "sha256": "ebc6fa6dd4386b4ea21f8eac3344bd8d56af64ddd51a93cfdb1ac3756ad36210"
+    },
+    {
+      "file": "art/icon-profile-press.png",
+      "source": "Controls/GUILSOP/007.png",
+      "sha256": "17df738d8f35af2be6ac3d5075d9c56b3441b302b14fe3a3644ffdd402f02e19"
+    },
+    {
+      "file": "art/icon-profile-lit.png",
+      "source": "Controls/GUILSOP/023.png",
+      "sha256": "e62e906019e5c4c0fd38c32431252cb0c259508f4f1a087296a9878f89ba5637"
+    },
+    {
+      "file": "art/icon-book.png",
+      "source": "Controls/GUILSOP/008.png",
+      "sha256": "1b67d1cfa390236d06efe3ca533790e4e0a5b52a2ba73f1140b0f7c7adbb5fd0"
+    },
+    {
+      "file": "art/icon-book-press.png",
+      "source": "Controls/GUILSOP/009.png",
+      "sha256": "3ae106284b3048ed1649ae3e88be24ab6d9702a2f45bcc426817d0eed1f03408"
+    },
+    {
+      "file": "art/icon-book-lit.png",
+      "source": "Controls/GUILSOP/024.png",
+      "sha256": "9ddb4096e9487bd06e55b9f315c5a0c9b63bafaff03493d7ee25331b80ebcbb7"
+    },
+    {
+      "file": "art/icon-pages.png",
+      "source": "Controls/GUILSOP/010.png",
+      "sha256": "4cf18cba2b7b91961c222a707c8ebe522d6ef78141ef40ddbcc36f61d48249ce"
+    },
+    {
+      "file": "art/icon-pages-press.png",
+      "source": "Controls/GUILSOP/011.png",
+      "sha256": "744d5e6cfcb89cade6208a9cc8156f62c3789dd87a561a6ebfc7bd7883430548"
+    },
+    {
+      "file": "art/icon-pages-lit.png",
+      "source": "Controls/GUILSOP/025.png",
+      "sha256": "7b222a306060c0965e8d424d898aeba725194213b38867ad6dc72d56cfe4de47"
+    },
+    {
+      "file": "art/icon-save.png",
+      "source": "Controls/GUILSOP/012.png",
+      "sha256": "a921137fd25b12753055dae76b8d4206cd1ef3f75bfd8c0089ce02f77a95e137"
+    },
+    {
+      "file": "art/icon-save-press.png",
+      "source": "Controls/GUILSOP/013.png",
+      "sha256": "1d85bc61d786342849e6ff11962805ddd7e4afa0dad798a6fc24ef18fe813b9d"
+    },
+    {
+      "file": "art/icon-save-lit.png",
+      "source": "Controls/GUILSOP/026.png",
+      "sha256": "bf7d6d40bc92371b4b0f55aea0fe6f61097181ab63f26e965b213a62377499fd"
+    },
+    {
+      "file": "art/icon-balance.png",
+      "source": "Controls/GUILSOP/014.png",
+      "sha256": "881265132c5dfb2b312c1b989242335d644ae72fd5e5e63e995363b0e4dd31a4"
+    },
+    {
+      "file": "art/icon-balance-press.png",
+      "source": "Controls/GUILSOP/015.png",
+      "sha256": "91931d412a795a49feb5cde7327c8dee71aa66e7c1ecaae7cd5c4c278290817b"
+    },
+    {
+      "file": "art/icon-balance-lit.png",
+      "source": "Controls/GUILSOP/027.png",
+      "sha256": "3ad96c4ffab860eed646d17c7c8e97c70b9fb8de5ee99e71d98877a1432157e8"
+    },
+    {
+      "file": "art/icon-skull.png",
+      "source": "Controls/GUILSOP/016.png",
+      "sha256": "517aab2eeae4feb8d78d6076b5cf876fb244f973f9ff62c9414b3f7e5a67efd0"
+    },
+    {
+      "file": "art/icon-skull-press.png",
+      "source": "Controls/GUILSOP/017.png",
+      "sha256": "ee4dbd479e64135c999fbd6a05ac5cccf1c829b6efe39732626447908a804571"
+    },
+    {
+      "file": "art/icon-skull-lit.png",
+      "source": "Controls/GUILSOP/028.png",
+      "sha256": "edc0288091d0b458fb22c18f9ab8361afb58777c52d283550d1f8a9fd0408bae"
+    },
+    {
+      "file": "art/icon-scroll.png",
+      "source": "Controls/GUILSOP/018.png",
+      "sha256": "a3f31afad704d44fd87b8828e5e0051ef482d61244206ff40d2dadc3661d18ed"
+    },
+    {
+      "file": "art/icon-scroll-press.png",
+      "source": "Controls/GUILSOP/019.png",
+      "sha256": "53e01c1e80d2f7e17ad170a0c01b654bbafe17c36aa705ca24012fa7760d0a5d"
+    },
+    {
+      "file": "art/icon-scroll-lit.png",
+      "source": "Controls/GUILSOP/029.png",
+      "sha256": "a3f31afad704d44fd87b8828e5e0051ef482d61244206ff40d2dadc3661d18ed"
+    },
+    {
+      "file": "art/icon-back.png",
+      "source": "Controls/GUIBTACT/062.png",
+      "sha256": "90d9a28ead1c4a9b9f9295cb062d60e561b4869044e6ae1d9463251c514a0dee"
+    },
+    {
+      "file": "art/icon-back-press.png",
+      "source": "Controls/GUIBTACT/063.png",
+      "sha256": "f48e8c1d4854c156424d9e33ef2402d08d8434d3d604ef21c500c0431142ec10"
+    },
+    {
+      "file": "art/icon-forward.png",
+      "source": "Controls/GUIBTACT/064.png",
+      "sha256": "8daa5e0b389e2069215e9f30ced9a4d115f6e61d51808aec8ddeff259353384b"
+    },
+    {
+      "file": "art/icon-forward-press.png",
+      "source": "Controls/GUIBTACT/065.png",
+      "sha256": "03a7f4ed03d6ff49f9b62fe76eca95be4f2306a0cc5e7ed3274718f6d8a5184d"
+    },
+    {
+      "file": "art/icon-star.png",
+      "source": "Controls/GUIBTACT/030.png",
+      "sha256": "3a9602f7ee168e1ac03056ce53f5538e202db061c2ee7a91d48fd0205a1fd72e"
+    },
+    {
+      "file": "art/icon-star-press.png",
+      "source": "Controls/GUIBTACT/041.png",
+      "sha256": "6669f5ebbed802b4c05b4461fe7a76c69d65bcfa9a37db7fc03823345e0dc01f"
+    },
+    {
+      "file": "art/icon-star-lit.png",
+      "source": "Controls/GUIBTACT/054.png",
+      "sha256": "fea232f4186d932e193d99b79db5c82b31cc69381ac759b0d93ccae06c894daa"
+    },
+    {
+      "file": "art/icon-party.png",
+      "source": "Controls/GUIBTACT/010.png",
+      "sha256": "fccf59d4a4b11ec3a928c95ab7435b8ee4449215e95cd33ec124c7c2b480eb10"
+    },
+    {
+      "file": "art/icon-party-press.png",
+      "source": "Controls/GUIBTACT/021.png",
+      "sha256": "30ac48a34ef6837da1ca0d406a560b7f2700e353aca5cc7f5cbc795e2c57427f"
+    },
+    {
+      "file": "art/icon-talk.png",
+      "source": "Controls/GUIBTACT/002.png",
+      "sha256": "5c08c46c8cdd6f7b3fe7746c8a5f3024bc7c8b61b136c80dc4b93520896f8416"
+    },
+    {
+      "file": "art/icon-talk-press.png",
+      "source": "Controls/GUIBTACT/013.png",
+      "sha256": "41a841b0b66dd19d2fdd1de2702aeeeeff81ec8dd440d8da7f8146f95100bee2"
+    },
+    {
+      "file": "art/icon-talk-lit.png",
+      "source": "Controls/GUIBTACT/003.png",
+      "sha256": "54c8960777c14ba1d54c50156d06096df14fd8bda481bbde67372f7c045224d1"
+    },
+    {
+      "file": "art/icon-lock.png",
+      "source": "Controls/GUIBTACT/046.png",
+      "sha256": "9217e77499dd28adda4e6c5b8fbb9e12c8f5a90e4851c9abdd1e4d5f6c64dfe3"
+    },
+    {
+      "file": "art/icon-lock-press.png",
+      "source": "Controls/GUIBTACT/047.png",
+      "sha256": "ae3a6bd16a538337678cd8a6740d17396437d0e8860d616a1b6a6764bfef3531"
+    },
+    {
+      "file": "art/icon-lock-lit.png",
+      "source": "Controls/GUIBTACT/048.png",
+      "sha256": "7f7b4250593c08fae6528d577737342249253798ddfc9a537f4091f97887b04c"
+    },
+    {
+      "file": "art/icon-plus.png",
+      "source": "Controls/GUICTRL/004.png",
+      "sha256": "f612d2ad0f205ed05158b04eaba8e30d28e858e8291df4594ab3fcc1982a8223"
+    },
+    {
+      "file": "art/icon-plus-press.png",
+      "source": "Controls/GUICTRL/006.png",
+      "sha256": "174dcdebafb88ec7897a21292d168bc51024b45ebbe4dfc0628c3162d4229ec7"
+    },
+    {
+      "file": "art/icon-minus.png",
+      "source": "Controls/GUICTRL/005.png",
+      "sha256": "62b57d7f47741d2a69d5ac0d62aafba27741c4d6c0eb8aa8e7cc3030ef077372"
+    },
+    {
+      "file": "art/icon-minus-press.png",
+      "source": "Controls/GUICTRL/007.png",
+      "sha256": "a3965cecbeb8b2d9f71adba7a892ff2917e9d5388d77fdaabd5c13e962841808"
+    },
+    {
+      "file": "art/icon-rest.png",
+      "source": "Controls/GUIBTACT/006.png",
+      "sha256": "6850bdf4243c45a4d434d3b6d1dc3065732eca07fe4a15be42765d8620fe3676"
+    },
+    {
+      "file": "art/icon-rest-press.png",
+      "source": "Controls/GUIBTACT/017.png",
+      "sha256": "e09dadd776b798e47c585501104e170d2fb3d776cb5de95ee578c9113227f9e4"
+    },
+    {
+      "file": "art/icon-rest-lit.png",
+      "source": "Controls/GUIBTACT/053.png",
+      "sha256": "9589043716341feb2eb7e6e6cc6456cfe5bdfd73a36a99c4ba3b2c4839e7bf67"
+    },
+    {
+      "file": "art/icon-shield.png",
+      "source": "Controls/GUIBTACT/000.png",
+      "sha256": "ed73f0fed6ddd0978daddb2507c01eb6cd14652f33a82da4753009fad4ebcb21"
+    },
+    {
+      "file": "art/icon-shield-press.png",
+      "source": "Controls/GUIBTACT/011.png",
+      "sha256": "9b89a765f3f8b3eb529446af3885feb71a23512b29bcabdb71cc512326904368"
+    },
+    {
+      "file": "art/icon-shield-lit.png",
+      "source": "Controls/GUIBTACT/001.png",
+      "sha256": "136b38fe504eb2e6164b6fd705ada9956bce13a6c3bc2a971a6bb51da82e0033"
+    },
+    {
+      "file": "art/icon-action.png",
+      "source": "Controls/GUIBTACT/007.png",
+      "sha256": "6ee6fce8b1f23b97b5071f9238e0592292a7cac95f3db8a0fa2d75c790c90fc2"
+    },
+    {
+      "file": "art/icon-action-press.png",
+      "source": "Controls/GUIBTACT/018.png",
+      "sha256": "1ea09c0066b580b94dcade9b6c55ced0f196ea694ecd3257b786f4d403d915ad"
+    },
+    {
+      "file": "art/icon-action-lit.png",
+      "source": "Controls/GUIBTACT/008.png",
+      "sha256": "739323d325221e7d4cb7a052b50ef69ef673252e80ccc79cb3210cf35bfd0f98"
+    },
+    {
+      "file": "art/icon-gem.png",
+      "source": "TOGGLE.BAM [0]",
+      "sha256": "d53f2b7acec38ac01c00f988e9014c5b25db991ed58b994a067d00b66c4b62ef"
+    },
+    {
+      "file": "art/icon-gem-press.png",
+      "source": "TOGGLE.BAM [5]",
+      "sha256": "ab6fdb67dac10e36ce6dff4a9580cebb7138352e714ea148bba34483259e6050"
+    },
+    {
+      "file": "art/icon-gem-lit.png",
+      "source": "TOGGLE.BAM [15]",
+      "sha256": "184f77e30f7ed71a50786d0e09d4ddc77740f6c7482ade625f3b4d0769e9ff07"
+    },
+    {
+      "file": "art/icon-fold.png",
+      "source": "Controls/GUIWCTLC/000.png",
+      "sha256": "8ec1ff8ef8c1d6510fd0d28bc2778048c3c8525339d786da908d258294d70c65"
+    },
+    {
+      "file": "art/icon-fold-press.png",
+      "source": "Controls/GUIWCTLC/001.png",
+      "sha256": "399e2c7cbaf473fb6dff0a9d811d6826a76ee32dc5e2e3875701c1c3a72de929"
+    },
+    {
+      "file": "art/icon-unfold.png",
+      "source": "Controls/GUIWCTLC/002.png",
+      "sha256": "70756167c14e4530d3741d4c47d921547b0c9a81fb5831129149672fad35b153"
+    },
+    {
+      "file": "art/icon-unfold-press.png",
+      "source": "Controls/GUIWCTLC/003.png",
+      "sha256": "0069d80a65f0836ec72ad644ff619a85e03674e85e0f16906cd6d2ecc257f6f1"
+    },
+    {
+      "file": "art/icon-up.png",
+      "source": "Controls/GUISTSCR/000.png",
+      "sha256": "5c8eecd5a40ac0b8455db7b5c4fb23c82030c248145a65b422970dec9d3d61f4"
+    },
+    {
+      "file": "art/icon-up-press.png",
+      "source": "Controls/GUISTSCR/001.png",
+      "sha256": "77aeebfae975e7a41dbe1b3ab8de24fcb4fa0e7de5c8122f9e45e95d7bb68f17"
+    },
+    {
+      "file": "art/icon-down.png",
+      "source": "Controls/GUISTSCR/002.png",
+      "sha256": "475acfb58945539052cd0ca138290d499f9aff8b98484dd5402e00e46d5bd590"
+    },
+    {
+      "file": "art/icon-down-press.png",
+      "source": "Controls/GUISTSCR/003.png",
+      "sha256": "ba353bd2482ab9603e515c7c392eba1b30f0c92676ea605158f8539671511c98"
+    },
+    {
+      "file": "art/icon-socket.png",
+      "source": "Controls/GUIBTBUT/002.png",
+      "sha256": "dbcee20aa8702f5bd149b0946afc1ace7db91a1282868ba99e41117e11fca663"
+    },
+    {
+      "file": "art/icon-socket-press.png",
+      "source": "Controls/GUIBTBUT/014.png",
+      "sha256": "534eff76e973b6e8e101e6b406cc5963c215078493329d407536a1ae0dbeeedd"
+    },
+    {
+      "file": "art/icon-socket-lit.png",
+      "source": "Controls/GUIBTBUT/026.png",
+      "sha256": "bd38f769bb6a5849f3be4dcc8d95d2b9d4117a901037b00508f54bbec9681ad6"
+    },
+    {
+      "file": "art/portrait.png",
+      "source": "Controls/GUIRSPOR/000.png",
+      "sha256": "d049dd91a2f4ab010e9aa723b4f296da5c8711a191ee66a79612a84954e9c158"
+    },
+    {
+      "file": "art/portrait-press.png",
+      "source": "Controls/GUIRSPOR/001.png",
+      "sha256": "990435c625af76c37e5b1757156905e90d5041f5c54d565286321150d81f55d7"
+    },
+    {
+      "file": "art/button.png",
+      "source": "Controls/GUICGC/000.png",
+      "sha256": "488203a8c4d9b303334516aa9df385cf4a8bba26abcd1e96635b3fac4d7ce1ea"
+    },
+    {
+      "file": "art/button-press.png",
+      "source": "Controls/GUICGC/001.png",
+      "sha256": "efde04c379b45559c94d5c62be214105009b8ff4ea21875885901d50a73a81b6"
+    },
+    {
+      "file": "art/button-disabled.png",
+      "source": "Controls/GUICGC/002.png",
+      "sha256": "4daa768e6eb06e0d0f10139180622f51483171a13c946a74467760e267240662"
+    },
+    {
+      "file": "art/slim.png",
+      "source": "Controls/GUISRRQC/000.png",
+      "sha256": "56edef5eb9f2569ea7ff71b487c8eb70a8822467162afd6db0e54687bd04c449"
+    },
+    {
+      "file": "art/slim-press.png",
+      "source": "Controls/GUISRRQC/001.png",
+      "sha256": "2440153fdb70b5eadda294492e1b951951dc540c4c5efe5e6fbef9ea45d1d34e"
+    },
+    {
+      "file": "art/slim-disabled.png",
+      "source": "Controls/GUISRRQC/002.png",
+      "sha256": "6dbe487e6685bfe8ff6ed9d6477363e7dc392f79e68350b4df16ac1408a51f24"
+    },
+    {
+      "file": "art/grip.png",
+      "source": "Controls/GUISBR/004.png",
+      "sha256": "dd1bf83ea82a9bd6c935e3358f493c4626447383aa65d17bc5e2f802d2759a1e"
+    },
+    {
+      "file": "art/grip-small.png",
+      "source": "Controls/GUIKNSBR/005.png",
+      "sha256": "349fddc83318f1e201d6126e1900c6a693d297fb5e3dba0f2fbf6f1337c9c92b"
+    },
+    {
+      "file": "art/track.png",
+      "source": "Controls/GUIWSBR/006.png",
+      "sha256": "77a63b07460bfb5dddc8af2b4416a24b59ddef989cfde889f3af2b25bf783315"
+    },
+    {
+      "file": "art/scroll-tip.png",
+      "source": "Controls/GUIWSBR/007.png",
+      "sha256": "8fed3ecfc0c58fd3d22ac0317a2284e9efc4a0a42fbd450315cc855e3f5bc9c6"
+    },
+    {
+      "file": "art/rib.png",
+      "source": "Controls/GUISTSCR/005.png",
+      "sha256": "b36e6a7f7decebe0ba6a3947e244b01330dccfb7a5ae4ac844545a7508f0a330"
+    },
+    {
+      "file": "art/key.png",
+      "source": "Controls/GUICTRL/000.png",
+      "sha256": "10071876dfece0fcb4289ded64e4337daab9606a8fa42d88ef417e06ae1a9566"
+    },
+    {
+      "file": "art/key-press.png",
+      "source": "Controls/GUICTRL/001.png",
+      "sha256": "377d30d384e62c272923fe691d75299c26bab006e58accbfca2f2c39980af608"
+    },
+    {
+      "file": "art/open-book.png",
+      "source": "CONTBOOK.BAM [0]",
+      "sha256": "a69c510e1ed9a74459ab167448ceed84e449fc5d7e76e0eea56ae456e9255ab5"
+    },
+    {
+      "file": "art/dial.png",
+      "source": "CDIAL.BAM [0]",
+      "sha256": "7a8100fd33486289f426263af93799b43b23c0a8d68213365363d11ffe9a0b78"
+    },
+    {
+      "file": "art/gears.png",
+      "source": "CGEAR.BAM [0]",
+      "sha256": "7f4ff8be202181e613efc8e62c43801246c55d853a6252f2277bc16d53040fc5"
+    },
+    {
+      "file": "art/switch-off.png",
+      "source": "TOGGLE.BAM [10]",
+      "sha256": "a3274b92fa6f2aaca8f018be4470da9302795be347381fa48b5fe88be4a0d7d2"
+    },
+    {
+      "file": "art/switch-on.png",
+      "source": "TOGGLE.BAM [0]",
+      "sha256": "d53f2b7acec38ac01c00f988e9014c5b25db991ed58b994a067d00b66c4b62ef"
+    },
+    {
+      "file": "art/switch-down.png",
+      "source": "TOGGLE.BAM [5]",
+      "sha256": "ab6fdb67dac10e36ce6dff4a9580cebb7138352e714ea148bba34483259e6050"
+    },
+    {
+      "file": "art/vellum.png",
+      "source": "Controls/TOOLTIP/000.png",
+      "sha256": "6e410e8ac940c54ed08e8b74143055686210c6c044b98d60fd9e3519586d1e7c"
+    },
+    {
+      "file": "art/vellum-left.png",
+      "source": "Controls/TOOLTIP/001.png",
+      "sha256": "52c2e912b1c88da557d4e1dc43c25dfd84fff572eb112d79192244673edd4e7c"
+    },
+    {
+      "file": "art/vellum-right.png",
+      "source": "Controls/TOOLTIP/004.png",
+      "sha256": "b1759afea66b7bfe24d8082add3276f48df30b062c6ba77bd7d8c976fa1bada9"
+    },
+    {
+      "file": "art/chest.png",
+      "source": "CONTCHST.BAM [0]",
+      "sha256": "e20bc9ac6758d8939c979078ef204a36ffcd5a54e934165e876af92b4d5f2ed4"
+    },
+    {
+      "file": "art/sack.png",
+      "source": "CONTSACK.BAM [0]",
+      "sha256": "4ce67a6a4b7a01289bc72723b3ef18452a53de14a1b6bc5f1f98550623f3313d"
+    },
+    {
+      "file": "art/sun.png",
+      "source": "Controls/GUISUND/000.png",
+      "sha256": "e430ed0ff17db2123c6065787e1b9c6efff8d396c55c7f4edb9b58c96a7d9f5e"
+    },
+    {
+      "file": "art/etching-globe.png",
+      "source": "CMISC04.BAM [0–3]",
+      "sha256": "8af691e7916bf9a13746a4670d032748f2745f1e81d2450a5d95cab6c917edea"
+    },
+    {
+      "file": "art/etching-chest.png",
+      "source": "CMISC03.BAM [0–3]",
+      "sha256": "8246b304387f8a385debace4bb64806e2e6433a9a457a3c704a6e456b1015ca6"
+    },
+    {
+      "file": "art/etching-book.png",
+      "source": "CBOOK09.BAM [0–3]",
+      "sha256": "cbabeafd6ced4bc663f03508bcecccb139ba9065a6878fe9eb7ab06a1682651c"
+    },
+    {
+      "file": "art/etching-scroll.png",
+      "source": "CSCRL2J.BAM [0–3]",
+      "sha256": "f006dbde323bee27cf66ef5017f7ea5720bed32765085eb73395f185376f531a"
+    },
+    {
+      "file": "art/hint-0.png",
+      "source": "TOOLTIP.BAM [0, 1, 4]",
+      "sha256": "fa4c61d4a0134e90d91095d3c5abde6ca35065dc9a67e27a2f41c7f4809f0c50"
+    },
+    {
+      "file": "art/hint-1.png",
+      "source": "TOOLTIP.BAM [0, 2, 5]",
+      "sha256": "364ea01c11b807f2b5e6bcb0319f0ae079130ec4064890f122298fe1d261f018"
+    },
+    {
+      "file": "art/hint-2.png",
+      "source": "TOOLTIP.BAM [0, 3, 6]",
+      "sha256": "dcff83c10e4057d6e24639754169c0593f2a717b5c7c3627f39613e970ab5c8a"
+    },
+    {
+      "file": "art/metal-branch.png",
+      "source": "Original glyph · branch",
+      "sha256": "613f5e32d263d860d41e9b477a0a395fbe7695421ed6d821b0daeb3c090f8d01"
+    },
+    {
+      "file": "art/metal-copy.png",
+      "source": "Original glyph · copy",
+      "sha256": "366d599802c19d8e095fab45360b4a9e4c16c49aa9b7cf3a359d9bd1dfcfd92b"
+    },
+    {
+      "file": "art/metal-wrap.png",
+      "source": "Original glyph · wrap",
+      "sha256": "fe40882b0d52135111bd6960c0bf59fd1727b00f3ed6b22cd29d880cc779429f"
+    },
+    {
+      "file": "art/metal-done.png",
+      "source": "Original glyph · done",
+      "sha256": "089de34b6a84f577d2279506a0fac65474a2867e2a4064e7e195cbe960f1abec"
+    },
+    {
+      "file": "art/metal-plus.png",
+      "source": "Original glyph · plus",
+      "sha256": "6d1c57beb015b7eb6c7d7a42e84e1d4dd26a7a9dc533a74d3693a1f324ef59ce"
+    },
+    {
+      "file": "art/metal-push.png",
+      "source": "Original glyph · push",
+      "sha256": "7e13f2e6b7968113410ef928031e0518a2ec8f067421bd1e2ec4151c3ac89e53"
+    },
+    {
+      "file": "art/metal-pull.png",
+      "source": "Original glyph · pull",
+      "sha256": "9555ab1f62581791eb02d43171fd4d7e0125d3070567deaf9b0daf054331465d"
+    },
+    {
+      "file": "art/metal-compare.png",
+      "source": "Original glyph · compare",
+      "sha256": "caab23e35eebcaeb15e0674ecfce31164d90f09afada6845b8c11615a5079b9b"
+    },
+    {
+      "file": "art/metal-play.png",
+      "source": "Original glyph · play",
+      "sha256": "8a81680c18fd99d24f491355d318ed318765a338fb11f4698cfb8433395ee846"
+    },
+    {
+      "file": "art/metal-terminal.png",
+      "source": "Original glyph · terminal",
+      "sha256": "c789b46be92cb33ac8b789381dc1a8a8296b31f9d8c80183fa29906eb0684e66"
+    },
+    {
+      "file": "art/metal-send.png",
+      "source": "Original glyph · send",
+      "sha256": "b5c7c262354c2922767142a3c60c5e03bb1002531695e611a937e206e4e191e5"
+    },
+    {
+      "file": "art/metal-steer.png",
+      "source": "Original glyph · steer",
+      "sha256": "98df6188c99b0c9d49f1c79c083303490281d48b76a5a37a127f584df775f262"
+    },
+    {
+      "file": "art/metal-queue.png",
+      "source": "Original glyph · queue",
+      "sha256": "b7459242c6105946fe0aa39a76a2aac49999d3df4f4defb6a5a14d37ed765dbb"
+    },
+    {
+      "file": "art/metal-microphone.png",
+      "source": "Original glyph · microphone",
+      "sha256": "f95dbd693ac6921a31c68d2189ce1f5428eb04daf86a2f27e2474a98bc0673c9"
+    },
+    {
+      "file": "art/metal-projects.png",
+      "source": "Original glyph · projects",
+      "sha256": "97ef9a98ddfcfbad56cd3bf4bb76c6928d308eb5f0cce05bc5fbf80bcd00659f"
+    },
+    {
+      "file": "art/metal-usage.png",
+      "source": "Original glyph · usage",
+      "sha256": "e5bc738682fadef54fc36c90fb536d439f9afc4d9dff66f3f544fe5bdfd2042d"
+    },
+    {
+      "file": "art/metal-request.png",
+      "source": "Original glyph · request",
+      "sha256": "fe05a3007944e9b2c8eb61521e5dfce83c00f68d568a1c0939f29387c4945004"
+    },
+    {
+      "file": "art/metal-link.png",
+      "source": "Original glyph · link",
+      "sha256": "215c6aa829e395842cc6a60f4685496cde8af8133875fe4688d71df916ef45fd"
+    },
+    {
+      "file": "art/metal-device.png",
+      "source": "Original glyph · device",
+      "sha256": "2683a9de1d4feabb58e4a9e1b125a1422e7710a983a7d03c3d532179c16db6c1"
+    },
+    {
+      "file": "art/metal-issue.png",
+      "source": "Original glyph · issue",
+      "sha256": "f5dce31a72f20889ea406232d956a016545b832be66264ccbd04e379db0f7e7b"
+    },
+    {
+      "file": "art/metal-search.png",
+      "source": "Original glyph · search",
+      "sha256": "e6a3cdd8ae2fce5ee6166f18e1b9517917be8d18df25089f3b91c4335d3bef6b"
+    },
+    {
+      "file": "art/metal-workflow.png",
+      "source": "Original glyph · workflow",
+      "sha256": "8a5e9f4f89327d9c9d7abb296b2a77909875f005e7259f456572b4ad7d835673"
+    },
+    {
+      "file": "art/metal-fork.png",
+      "source": "Original glyph · fork",
+      "sha256": "031f3f5f701e3412eb8d3a36727a2bd1c67dc5243eea60fca4f1d3def894739d"
+    },
+    {
+      "file": "art/metal-reply.png",
+      "source": "Original glyph · reply",
+      "sha256": "622257c1a47aac067f94b8a562d7e77f7ef0fc687d8712959182a14545a37552"
+    },
+    {
+      "file": "art/etching-laptop.png",
+      "source": "Original glyph · laptop",
+      "sha256": "bad6c46f96362c7d64c74b2abf9f0109a2fb1103b4832601a8659918bbd745d6"
+    },
+    {
+      "file": "art/etching-desktop.png",
+      "source": "Original glyph · desktop",
+      "sha256": "30c94c668c6f761e99fb9aafb69bc0facf97ba56e93b02ac1008225a7e585b9f"
+    },
+    {
+      "file": "art/etching-folder.png",
+      "source": "Original glyph · folder",
+      "sha256": "baf8cf16443eaff6fec702d092fe5891f152d76476d6d5b67e1f2fbfb015c752"
+    },
+    {
+      "file": "art/etching-down.png",
+      "source": "Original glyph · down",
+      "sha256": "9e7feaa4fe79f5257b16088735381290a39935b7db6feec030d97330d417449b"
+    },
+    {
+      "file": "art/cursor-hand.png",
+      "source": "CURSORS.BAM [0]",
+      "sha256": "bfba74f32b9df33705f225ad725916ba3a902c7d36de840a56266506f670f7b2"
+    },
+    {
+      "file": "art/cursor-hand-down.png",
+      "source": "CURSORS.BAM [20]",
+      "sha256": "4be0b620b37182770703466f2f84fb7a6d936a945d0ecadd677087d54f2b8487"
+    },
+    {
+      "file": "art/cursor-grab.png",
+      "source": "CURSORS.BAM [1]",
+      "sha256": "b9b3b40ba6c79ab30e87e506a5582fa97d4056034dec5f02168b6a1803c174d3"
+    },
+    {
+      "file": "art/cursor-held.png",
+      "source": "CURSORS.BAM [21]",
+      "sha256": "63d0ef95d1ed9c962b444ad200b7518b772503ee24d1675aa590d0f1431fe67d"
+    },
+    {
+      "file": "art/cursor-unavailable.png",
+      "source": "CURSORS.BAM [4]",
+      "sha256": "d6e0cd1e62d82f06a611dc21d46d5b9e8544dd134ad1d87eedd6d8788cc5a28e"
+    },
+    {
+      "file": "art/cursor-question.png",
+      "source": "CURSORS.BAM [9]",
+      "sha256": "6d0c0c2531f287e960d8346c5cc3007b250ad25bdd424b7d05ba0d1d4bbeae67"
+    },
+    {
+      "file": "art/cursor-door.png",
+      "source": "CURSORS.BAM [16]",
+      "sha256": "ae38290ed6ea9ede028e15417493516d5216e03b682171cd52da9e1cf60827d6"
+    },
+    {
+      "file": "art/cursor-door-open.png",
+      "source": "CURSORS.BAM [36]",
+      "sha256": "0bcf21759283204e7e56d9852312491def7c2f726ca4461aab5ad64551f8c22f"
+    },
+    {
+      "file": "art/cursor-chest.png",
+      "source": "CURSORS.BAM [8]",
+      "sha256": "dfe5726999410b52975a403a3b5b9c3ef760c8e5b90f33c282e0238088a0eccb"
+    },
+    {
+      "file": "art/cursor-chest-open.png",
+      "source": "CURSORS.BAM [28]",
+      "sha256": "984f16358a7b13b60719a80cf4e68ef6e60d4f13b1d2bee4fad0072ea1abb7b8"
+    },
+    {
+      "file": "art/cursor-resize-columns.png",
+      "source": "CURSARW.BAM [0, 4] · paired arrows with a centered garnet",
+      "sha256": "a7453c8a3f92384fc031a781830e9752b42a878883a5d80a2c032960e2e5a258"
+    },
+    {
+      "file": "art/cursor-resize-rows.png",
+      "source": "CURSARW.BAM [0, 4] · paired arrows with a centered garnet",
+      "sha256": "53f78798b5d332d1ded5cf4ecb29c5d7f876e2997c381993704b5436dd0154fb"
+    },
+    {
+      "file": "art/cursor-resize-nwse.png",
+      "source": "CURSARW.BAM [0, 4] · paired arrows with a centered garnet",
+      "sha256": "bf0cf9bb56bd318033c188dcc1c499a5d3842489f2e3a218bb42dbe4ac0efc3e"
+    },
+    {
+      "file": "art/cursor-resize-nesw.png",
+      "source": "CURSARW.BAM [0, 4] · paired arrows with a centered garnet",
+      "sha256": "31a17332703d4d3da53407e8e50e9f2e3c19defc0a719530545c1fff39ee75f7"
+    },
+    {
+      "file": "art/commands.png",
+      "source": "Lucide and Feather · adapted brass reliefs for T3 actions",
+      "sha256": "4f24e679b70d0b8dfd1a396c37ad14768ef1e4f01e34eb1bf6bd9457031db05c"
+    },
+    {
+      "file": "art/face-astra.png",
+      "source": "Portraits/IMOENL.png",
+      "sha256": "97c3e0888e9b7e399b1b0e630558c061f14766cd89f5bac915cc35e21fec3751"
+    },
+    {
+      "file": "art/face-sol.png",
+      "source": "Portraits/JAHEIRAL.png",
+      "sha256": "7735b365bc19e8a03577c9cc525db1c8d6f791609fba275b609c511e87e9312a"
+    },
+    {
+      "file": "art/face-claude.png",
+      "source": "Portraits/EDWINL.png",
+      "sha256": "a84b3790a71e4bef6eb0828928920bf24856cc4b16af8e7619c0a01bc937e7e4"
+    },
+    {
+      "file": "art/face-codex.png",
+      "source": "Portraits/AJANTISL.png",
+      "sha256": "f11b7a238378c9ac1438fde3c77cbe3fdf23643779495e90af0b10b2d9fb65a3"
+    },
+    {
+      "file": "art/face-gemini.png",
+      "source": "Portraits/KIVANL.png",
+      "sha256": "fa793efb62ab101adeae8a9a56d18ce21bbf16d6d2f5e4b1f4cae4bb3544edd8"
+    },
+    {
+      "file": "art/face-grok.png",
+      "source": "Portraits/KAGAINL.png",
+      "sha256": "67b60bbdde9fe8d2d93854017eceb4cb0d87957c76b1582ed3bbce609db57dec"
+    },
+    {
+      "file": "art/face-cursor.png",
+      "source": "Portraits/VICONIAL.png",
+      "sha256": "f02df9945a443f1e8515b842d3567cf8b468b56017c82b8fc549e55c9c9e7e1e"
+    },
+    {
+      "file": "art/face-replay.png",
+      "source": "Portraits/GARRICKL.png",
+      "sha256": "c3bae2b6371dbff90a277fc3bae0836618f764dc2cfa79acd83f2b29cef5ff61"
+    },
+    {
+      "file": "art/face-unknown.png",
+      "source": "Portraits/NOPORTLG.png",
+      "sha256": "b5ff2027d1108fe9acc78af4e8f7bf4317ef89bd6928e9fbd9154af5289e9d8a"
+    },
+    {
+      "file": "sounds/PAPER.wav",
+      "source": "SFXSound.bif / PAPER",
+      "description": "Page turn",
+      "sha256": "84085385fc4637726b785cff02ade53318e6a7c3d9c319045838332a9d94986c"
+    },
+    {
+      "file": "sounds/GAM_12C1.wav",
+      "source": "SFXSound.bif / GAM_12C1",
+      "description": "Metal chime",
+      "sha256": "53d1222079731a5e60add05ba03ff596246755c8d7ac67075b08a7ea7eb78fec"
+    },
+    {
+      "file": "sounds/BUTTON1.wav",
+      "source": "SFXSound.bif / BUTTON1",
+      "description": "Stone button",
+      "sha256": "49dce5121437896bcb9985fc80de82a5235b3403858a8fa83b3f78c216aa675b"
+    },
+    {
+      "file": "sounds/GAM_12A1.wav",
+      "source": "SFXSound.bif / GAM_12A1",
+      "description": "Short click",
+      "sha256": "0d9052e9aeb55cba43fbb2f0adcfc36ddd81766dd85654d4268dd55fecf7e77a"
+    },
+    {
+      "file": "sounds/GAM_12B1.wav",
+      "source": "SFXSound.bif / GAM_12B1",
+      "description": "Latch",
+      "sha256": "0efa5aeacc6e59155fb59bbc464009a09f6f23f8ace1bae815d12416f660ef6f"
+    },
+    {
+      "file": "sounds/GAM_12D1.wav",
+      "source": "SFXSound.bif / GAM_12D1",
+      "description": "Wood tap",
+      "sha256": "ce7e59f07c8a6b0cef1a19a16a9fdb04dedafcc280dfa1996adc94b61db18ef2"
+    },
+    {
+      "file": "sounds/TEXTPOP.wav",
+      "source": "SFXSound.bif / TEXTPOP",
+      "description": "Text pop",
+      "sha256": "da5c62e490b365870f41a5f1114724878fb337ad9de23260960cb0bec39a7790"
+    },
+    {
+      "file": "sounds/GAM_11.wav",
+      "source": "SFXSound.bif / GAM_11",
+      "description": "Shimmer",
+      "sha256": "038bc2bb5605739029d04e5bf66bda3e5e3d99c9c47ec08fd0779f401ae92059"
+    }
+  ]
+}

@@ -10,3 +10,6 @@ build/
 *.key
 *.log
 *.sqlite*
+!media/art/*.png
+!media/sounds/*.wav
+!docs/preview.png

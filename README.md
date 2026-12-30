@@ -1,32 +1,46 @@
 # Baldur Code
 
-An unofficial classic RPG interface for T3 Code Desktop. Existing threads, agents, approvals and Git actions keep their usual behavior. The theme appears in dark mode.
+An unofficial classic RPG frontend for T3 Code Desktop. Pick your party, read replies beside painted portraits and open your tools from a stone inventory. Your existing projects, models and keyboard shortcuts still work the same way.
 
-**Private prototype for T3 Code 0.1.16.** No public download yet. Media is supplied separately. This source tree alone cannot reproduce the artwork or sound.
+**[Download Baldur Code for T3 Code 0.1.16](https://github.com/nicu-chiciuc/baldur-code/releases/download/v0.1.0/Baldur-Code-T3-0.1.16.zip)** · [Release notes and checksum](https://github.com/nicu-chiciuc/baldur-code/releases/tag/v0.1.0)
 
-## Trying a matching build
+Tested on macOS with **T3 Code Desktop 0.1.16**. Check **About T3 Code** first. This build targets that exact version. Compatibility with 0.1.18 and other releases is unverified.
 
-1. Check **About T3 Code**. Use a ZIP tested against that exact version. Save unsent work and note any existing custom frontend location.
-2. Extract the entire ZIP to a folder you intend to keep.
-3. In T3 Code choose **View → Use Custom Frontend… → Browse…** and select the extracted folder that contains the HTML entry point.
-4. Review the source and choose **Trust and Use** only if you trust the build. Select dark appearance.
+![Baldur Code with four agent portraits and the side panel launcher](https://raw.githubusercontent.com/nicu-chiciuc/baldur-code/v0.1.0/docs/preview.png)
 
-A custom frontend runs with your desktop permissions. It can read conversations, access connected environments and run commands. **View → Restore Bundled Frontend** works even if the page goes blank. To return to a different custom build, select its folder again. See [T3’s guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/custom-frontends.md).
+## Install
 
-## How it fits together
+1. Save any unsent work. Download the **Baldur-Code-T3-0.1.16.zip** release above and extract it somewhere permanent. The artwork and sound effects are included. No npm install or extra server is needed.
+2. In T3 Code Desktop, open **View → Use Custom Frontend… → Browse…**. Select the extracted **Baldur-Code-T3-0.1.16** folder containing **index.html**, **assets** and **gate**.
+3. Choose **Trust and Use** only if you trust the build. A custom frontend can read conversations, access connected environments and run commands with your desktop permissions.
+4. Open **Settings → Appearance → Dark**. Light mode and forced colors hide the RPG artwork.
 
-- **UI kit** contains the framework-independent styles, artwork references, HTML hints and icon mappings.
-- **T3 adapter** adds the React components, styles and a patch against the [official T3 release](https://github.com/pingdotgg/t3code/tree/v0.1.16). The desktop app supplies the server and native bridge.
-- **Media** is an external input. No game images or audio belong in this repository. A working build currently requires 178 PNG files and eight WAV files. Confirm redistribution rights or replace the assets before a public release.
+If you see source files instead of **index.html**, you downloaded the GitHub source archive. Use the release ZIP linked above.
 
-## Building a private test ZIP
+**To switch back**, choose **View → Restore Bundled Frontend**. The native menu works even if the page is blank. If you already use a custom frontend, keep its folder path so you can select it again. See [T3’s custom frontend guide](https://github.com/pingdotgg/t3code/blob/v0.1.16/docs/user/custom-frontends.md).
 
-Use macOS with Node 26, Git, tar, zip and unzip. Prepare a trusted T3 checkout at v0.1.16 with dependencies installed per [T3’s development guide](https://github.com/pingdotgg/t3code/blob/v0.1.16/docs/operations/00_development.md). Set T3_CHECKOUT and MEDIA_PACK to absolute directories. The media pack uses the artwork paths from the UI stylesheet and the sound IDs from the adapter.
+## Try it
+
+- **Portraits.** Open a new thread and change models. In a Git project where T3 supports multiple models, hold **Shift** and click extra models to add portraits. You can preview the party without sending anything. Sending starts a separate thread and worktree for each selection.
+- **Side chat.** Open the right panel and choose **Side chat**. Drag the divider to resize it.
+- **Sounds.** Go to **Settings → General → Thread notifications** and choose a mode with sound to preview or change the completion and input cues. Select a silent mode to mute them. The video adds click effects in editing.
+
+## Build from source
+
+The UI kit, T3 adapter and all 186 media files are included. The build uses Git, Node 26, tar, zip, unzip and a trusted checkout of [T3 v0.1.16](https://github.com/pingdotgg/t3code/tree/v0.1.16). Install [Vite+ as described in T3’s development guide](https://github.com/pingdotgg/t3code/blob/v0.1.16/docs/operations/00_development.md) first.
+
+From a fresh directory on macOS, run
 
 ```sh
-npm run build -- "$T3_CHECKOUT" "$MEDIA_PACK"
+git clone --depth 1 --branch v0.1.16 https://github.com/pingdotgg/t3code.git
+git clone --depth 1 --branch v0.1.0 https://github.com/nicu-chiciuc/baldur-code.git
+T3_CHECKOUT="$PWD/t3code"
+(cd "$T3_CHECKOUT" && vp i)
+(cd "$PWD/baldur-code" && npm run build -- "$T3_CHECKOUT")
 ```
 
-The build stages the pinned web sources in a temporary directory, links the checkout’s installed dependencies and shared packages, applies the patch, type-checks and runs the adapter unit tests. It adds only the named media, builds a private ZIP and checks archive integrity. It does not change desktop settings or require an npm publication.
+The script verifies the pinned upstream revision and media checksums, patches a temporary copy of the web client, type-checks, runs the adapter tests and writes the ZIP to the build directory. Your desktop settings and T3 source files are left alone.
 
-Before supporting another T3 version, port the adapter to its release tag. Test the extracted build in a disposable profile, including dark and light appearance, thread reload, a diff, side chat, keyboard navigation and recovery through the native menu. Publish the compatible version, source revision, notices and SHA-256 with any approved release.
+## Credits
+
+Baldur Code is an independent fan project. It is unaffiliated with T3 Tools, BioWare or the owners of Baldur’s Gate. The original project code uses the MIT license. The game artwork and sound effects come from the 1999 playable demo and are excluded from that license. See [credits and notices](https://github.com/nicu-chiciuc/baldur-code/blob/v0.1.0/NOTICE.md) and the [media inventory](https://github.com/nicu-chiciuc/baldur-code/blob/v0.1.0/media/manifest.json).

@@ -18,7 +18,6 @@ export function brandDesktop(web: string, pack: string) {
   copyFileSync(join(pack, "art/icon-book.png"), join(assets, "book.png"));
   modify("index.html", (s) =>
     s
-      .replaceAll("T3 Code", "Baldur Code")
       .replace(/\s*<link rel="manifest"[^>]*>/, "")
       .replace('/favicon.ico" sizes="48x48"', '/book.png"')
       .replaceAll("/apple-touch-icon.png", "/book.png"),
@@ -41,15 +40,18 @@ export function T3Wordmark(props: SVGProps<SVGSVGElement>) {
 }
 `,
   );
+  // The book replaces the upstream SVG. Keep the host name as text for
+  // light mode and forced colors, and leave the home link's label intact.
   modify("src/components/sidebar/SidebarChrome.tsx", (s) =>
     s
-      .replace("T3 Code home", "Baldur Code home")
+      .replace('data-gate-brand=""', 'data-gate-brand="" title="Unofficial Baldur Code frontend for T3 Code"')
       .replace('aria-label="T3"', "aria-hidden")
-      .replace('{"Code"}', '{"Baldur Code"}'),
+      .replace('{"Code"}', '{"T3 Code"}'),
   );
   modify("src/components/ui/standalone-page.tsx", (s) =>
-    s
-      .replace('aria-label="T3 Code"', 'aria-label="Baldur Code"')
-      .replace(">Code</span>", ">Baldur Code</span>"),
+    s.replace(">Code</span>", ">T3 Code</span>"),
   );
+  const sidebar = readFileSync(join(web, "src/components/sidebar/SidebarChrome.tsx"), "utf8");
+  assert(sidebar.includes('{"T3 Code"}') && sidebar.includes("T3 Code home"));
+  assert(sidebar.includes('title="Unofficial Baldur Code frontend for T3 Code"'));
 }

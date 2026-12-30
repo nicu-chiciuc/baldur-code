@@ -62,9 +62,9 @@
       "sha256": "3bba0cf01f6a92ca6a6461ee0fe2aa7217e69b2dc2f5cbfd0f311a59d2abba52"
     },
     {
-      "file": "art/type-baldur.png",
-      "source": "REALMS.BAM · Baldur Code",
-      "sha256": "5702b3e2412193dbb6c59c3f04f1eab54c5e09769f7af3981f01760ab5eaa47f"
+      "file": "art/type-t3.png",
+      "source": "REALMS.BAM · T3 Code",
+      "sha256": "785a30ec71a49e916fd7fe8fc011afe156c34f6f11a1a56ed1940a8716df3227"
     },
     {
       "file": "art/type-workspace.png",
